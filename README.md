@@ -6,9 +6,10 @@ A local research lab for tracing an AI agent’s decisions, comparing defences a
 
 [![Quality](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml/badge.svg)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml)
 [![Dependency audits](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml/badge.svg)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml)
+[![Live Demo](docs/assets/demo.svg)](https://aegisrange.onrender.com/)
 [![MIT](docs/assets/license.svg)](LICENSE)
 
-[Interactive viewer](docs/development/PUBLIC_DEMO.md) · [Documentation](docs/README.md) · [Research results](docs/development/RESEARCH_RESULTS.md) · [Gallery](docs/screenshots/README.md) · [Install](#windows-quick-start)
+[**Live demo**](https://aegisrange.onrender.com/) · [Viewer guide](docs/development/PUBLIC_DEMO.md) · [Documentation](docs/README.md) · [Research results](docs/development/RESEARCH_RESULTS.md) · [Gallery](docs/screenshots/README.md) · [Install](#windows-quick-start)
 
 ![Local security overview with activity from a synthetic study](docs/screenshots/overview.png)
 

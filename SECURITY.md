@@ -10,7 +10,7 @@ The rebuilt environment and installed pins retain CVE-2026-137940. The [maintain
 
 AegisRange is for local synthetic research. Environment ownership separates records within the application. It provides no operating-system sandbox or protection against another local API client. The application has no login and no production security boundary. Keep both listeners on loopback. Do not use tunnels, port forwarding or shared hosting. Do not put real secrets, real telemetry or personal data in this workspace.
 
-Use GitHub’s Security tab to report vulnerabilities privately when the reporting button is available. Otherwise use only an established private channel with Nirmal S. Provide a minimal synthetic reproduction, affected version and sanitized expected and observed behavior. Do not publish private data or active exploit material.
+[Report a vulnerability privately](https://github.com/NirmalSRZ6/AegisRange/security/advisories/new) using GitHub’s Security tab. Otherwise use only an established private channel with Nirmal S. Provide a minimal synthetic reproduction, affected version and sanitized expected and observed behavior. Do not publish private data or active exploit material.
 
 See [security design](docs/security/BOUNDARIES.md) for limitations, retention and future approval gates.
 

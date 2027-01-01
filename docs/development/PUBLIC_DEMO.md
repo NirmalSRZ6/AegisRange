@@ -1,5 +1,9 @@
 # Interactive synthetic demonstration
 
+[Open the interactive demo](https://aegisrange.onrender.com/) · [Research results](https://aegisrange.onrender.com/#research) · [Verify the extract](https://aegisrange.onrender.com/#integrity) · [Source](https://github.com/NirmalSRZ6/AegisRange)
+
+Render serves the static files over HTTPS. Automatic deployments are off. Build minutes and outbound traffic count against [included usage](https://render.com/docs/static-sites). Review usage before rebuilding and keep the site within the free allowance.
+
 From a [prepared Windows checkout](CLEAN_INSTALLATION.md) run `.\scripts\start-demo.ps1`. Open [the viewer](http://127.0.0.1:8173/). Stop with `.\scripts\stop-dev.ps1` in a second terminal in the same checkout. This stop signal is shared by launchers at the same root. The viewer binds numeric loopback only. See [publication status](PHASE14.md) for hosted verification.
 
 | Capability | Local research | Viewer | Recorded result |

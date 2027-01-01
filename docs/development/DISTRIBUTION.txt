@@ -118,6 +118,7 @@ docs/architecture/PROTECTION.md
 docs/architecture/SIMULATION.md
 docs/architecture/SYSTEM.md
 docs/assets/banner.svg
+docs/assets/demo.svg
 docs/assets/license.svg
 docs/assets/logo-dark.svg
 docs/assets/logo-light.svg

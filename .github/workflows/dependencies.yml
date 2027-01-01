@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
-      - run: python -m pip install --require-hashes --only-binary=:all: -r backend/requirements-win312.lock
+      - run: |
+          python -m pip install --require-hashes --only-binary=:all: -r backend/requirements-win312.lock
       - run: python -m pip_audit --no-deps --disable-pip -r backend/requirements-dev.txt
   npm:
     runs-on: ubuntu-latest

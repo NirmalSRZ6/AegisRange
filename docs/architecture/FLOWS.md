@@ -4,6 +4,11 @@
 
 ## Tool authorization
 
+Model proposal → Scope and policy checks → Approval when required → Simulated operation
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
+
 ```mermaid
 flowchart TD
   A[Model proposal] --> B{Known operation and valid scope?}
@@ -17,9 +22,16 @@ flowchart TD
   E --> F[Simulated operation only]
 ```
 
+</details>
+
 See [gateway](AGENT.md) and [policy mapping](PROTECTION.md). An approved draft remains inside the simulation.
 
 ## Event lifecycle
+
+Observation → Detection → Committed records → SOC timeline
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -32,9 +44,16 @@ flowchart LR
   F --> G[Incident review]
 ```
 
+</details>
+
 The [SOC](../development/PHASE6.md) reads committed observations. Windows records remain separate.
 
 ## ML evaluation
+
+Seeded splits → Normal training → Validation → Frozen test evaluation
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -51,9 +70,16 @@ flowchart LR
   T[Test labels] --> H
 ```
 
+</details>
+
 [Split checks](../research/DETECTION.md) limit duplication. Compare behaviour and policy-aware features separately.
 
 ## Benchmark execution
+
+Scenario and profile → Prerequisite check → Trial → Comparable outcomes
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -65,9 +91,16 @@ flowchart LR
   F --> G[Report eligible denominators]
 ```
 
+</details>
+
 The [protocol](../development/PHASE8.md) distinguishes incomplete trials, prevention and legitimate task completion.
 
 ## Forensic investigation
+
+Case capture → Item and collection digests → Verification → Passive review
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -80,9 +113,16 @@ flowchart LR
   G --> H[Optional local investigator]
 ```
 
+</details>
+
 [Digest checks](../development/PHASE9.md) depend on a trustworthy baseline. Replay never repeats a tool action.
 
 ## Distribution boundary
+
+Reviewed extract → Static package → Browser playback. All private services stay local.
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
 
 ```mermaid
 flowchart TD
@@ -97,5 +137,7 @@ flowchart TD
     B --> V[Browser replay and checks]
   end
 ```
+
+</details>
 
 The [viewer](../development/PUBLIC_DEMO.md) has no route to the workstation. Only its seven output files belong on a static host.

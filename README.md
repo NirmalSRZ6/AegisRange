@@ -4,8 +4,8 @@
 
 A local research lab for tracing an AI agent’s decisions, comparing defences and reconstructing incidents from evidence.
 
-[![Quality](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml/badge.svg)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml)
-[![Dependency audits](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml/badge.svg)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml)
+[![Quality](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml)
+[![Dependency audits](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml/badge.svg?branch=main)](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml)
 [![Live Demo](docs/assets/demo.svg)](https://aegisrange.onrender.com/)
 [![MIT](docs/assets/license.svg)](LICENSE)
 
@@ -27,6 +27,11 @@ I built AegisRange to examine these outcomes independently. Each simulated task 
 4. **Compare defences.** Benchmark Center tracks task completion, prevention and detection separately. A missing prerequisite cannot earn prevention credit.
 5. **Check the evidence.** Capture a collection, verify SHA-256 digests and replay the stored sequence. AI Investigator receives selected fields from verified evidence. Review its citations and recommendations yourself.
 
+![Local lab and independent static viewer](docs/assets/architecture.svg)
+
+<details>
+<summary>Detailed Mermaid diagram</summary>
+
 ```mermaid
 flowchart LR
   UI[React workspace] --> API[Local FastAPI]
@@ -40,6 +45,8 @@ flowchart LR
   DB --> Review[SOC and forensics]
   Review --> AI[Tool-free investigator]
 ```
+
+</details>
 
 [Architecture and data flows](docs/architecture/FLOWS.md) · [Simulation boundaries](docs/architecture/SIMULATION.md) · [API guide](docs/development/API.md)
 

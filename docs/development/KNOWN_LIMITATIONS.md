@@ -4,6 +4,8 @@ No P0 identified in the reviewed local and recorded scopes. No unresolved P1 for
 
 The [publication record](PHASE14.md) covers the static build. Its SHA-256 check relies on the delivered application code. The recorded extracts cannot reproduce an entire investigation. Historical study databases, credentials, hardware and live service availability are outside the distribution. Browser checks use Edge with emulated viewports.
 
+The free static site depends on the provider's included build and transfer allowances. The first fresh Windows frontend test run timed out in the scenario filter test. All 46 tests passed with the original time limit on retry. Track timing if this recurs.
+
 ## P2 · Important
 
 - Pillow 13.0.0 remains flagged. See the [dependency review](SECURITY_REVIEW.md) before using reports or considering any release. The viewer serves JSON only.

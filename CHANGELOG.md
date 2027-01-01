@@ -2,6 +2,7 @@
 
 ## 0.13.0 · Publication preview · 1 January 2027
 
+- Published the [research prerelease](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) and [static demo](https://aegisrange.onrender.com/). See [published verification](docs/development/PHASE14.md).
 - Added the MIT license, third-party notices, original artwork, application gallery and study reproduction guide.
 - Packaged seven static viewer files. Added deep links, theme switching, filters, detector comparisons, integrity checks and browser tests.
 - Added CI for the Windows API, Linux client, source inventory and dependency audits. The Python advisory stays open. No dependency, model or database schema changes.

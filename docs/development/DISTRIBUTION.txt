@@ -117,6 +117,7 @@ docs/architecture/FLOWS.md
 docs/architecture/PROTECTION.md
 docs/architecture/SIMULATION.md
 docs/architecture/SYSTEM.md
+docs/assets/architecture.svg
 docs/assets/banner.svg
 docs/assets/demo.svg
 docs/assets/license.svg

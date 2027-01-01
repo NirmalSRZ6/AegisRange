@@ -65,3 +65,7 @@ Verified CPU training, numerical tree parity, held-out evaluation, advisory scor
 ## Phase 13 · Engineering and release review
 
 Authorized for local work only. Preflight found 198 untracked files on unborn main with no remote. Historical studies and endpoint stores stay outside the source package. The paired service path is missing. Version 0.13.0. A separate 25-collection study produced 21/24 correct reviews, including three rejected outputs counted as failures. Historical results remain separate. Automated checks reached 171 Python tests and 46 UI tests. Edge covered 260 application layouts and 30 standalone viewer layouts. A fresh Windows environment and disposable Compose project verified reconstruction and persistence. See [checks](FINAL_TEST_REPORT.md), [research](RESEARCH_RESULTS.md) and [limitations](KNOWN_LIMITATIONS.md). Phase 14 later authorized source publication and static hosting. Real monitoring remains disabled.
+
+## Phase 14 · Publication
+
+The [public source](https://github.com/NirmalSRZ6/AegisRange), [recorded viewer](https://aegisrange.onrender.com/) and [0.13.0 research prerelease](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) are available. Quality passed on the tag. The Python audit remains red. See [publication evidence](PHASE14.md) and [current checks](https://github.com/NirmalSRZ6/AegisRange/actions). The full lab remains local. This concludes the planned release scope.

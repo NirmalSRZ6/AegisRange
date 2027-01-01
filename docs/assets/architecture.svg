@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" width="1000" height="430" role="img" aria-labelledby="title desc">
+<title id="title">AegisRange local research architecture</title>
+<desc id="desc">The workspace connects to the research API and controlled tools. Observations drive detection and investigation. The recorded viewer is independent.</desc>
+<rect width="1000" height="430" rx="18" fill="#0d1c2e"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<g fill="#67e3ce" font-size="17" font-weight="700" letter-spacing="2"><text x="30" y="42">TRUSTED WORKSTATION</text><text x="30" y="380">STATIC VIEWER</text></g>
+<path fill="none" stroke="#6bacc4" stroke-width="2.5" d="M302 114h57m-10-8 10 8-10 8m290-8h57m-10-8 10 8-10 8M500 160v55m-8-11 8 11 8-11M833 160v55m-8-11 8 11 8-11M696 261h-57m10-8-10 8 10 8m-290-8h-57m10-8-10 8 10 8"/>
+<g transform="translate(30 69)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">React workspace</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">Scenarios and controls</text></g>
+<g transform="translate(364 69)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">Local API</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">FastAPI and tool gateway</text></g>
+<g transform="translate(698 69)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">Simulation</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">Bounded operations</text></g>
+<g transform="translate(698 218)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">Detection</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">Rules and forests</text></g>
+<g transform="translate(364 218)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">SQLite</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">Observations and alerts</text></g>
+<g transform="translate(30 218)"><rect width="272" height="88" rx="10" fill="#162e45" stroke="#38617e"/><text x="136" y="37" fill="#f0f8ff" text-anchor="middle" font-size="22" font-weight="600">Investigation</text><text x="136" y="65" fill="#b8d3e6" text-anchor="middle" font-size="17">SOC, evidence and replay</text></g>
+<text x="30" y="187" fill="#b8d3e6" font-size="16">Optional local services</text>
+<text x="30" y="207" fill="#67e3ce" font-size="16">Ollama and AgentShield</text>
+<path d="M30 337H970" stroke="#52718a" stroke-dasharray="5 6"/>
+<text x="970" y="380" fill="#d4e5f5" font-size="20" text-anchor="end">Reviewed recordings → Browser playback · No research API</text>
+</g></svg>

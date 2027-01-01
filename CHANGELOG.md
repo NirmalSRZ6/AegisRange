@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · PDF security maintenance
+
+- Removed the Pillow dependency affected by CVE-2026-137940 and its only consumer, ReportLab. Benchmark, forensic and investigator exports use pydyf 0.13.0 with built-in fonts.
+- Added PDF content and dependency regression checks, an upgrade guard, runtime auditing and a Linux backend image check. See [Windows migration](docs/development/CLEAN_INSTALLATION.md#upgrading-an-existing-checkout).
+- No database migration, static demo changes or research result changes.
+
 ## 0.13.0 · Publication preview · 1 January 2027
 
 - Published the [research prerelease](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) and [static demo](https://aegisrange.onrender.com/). See [published verification](docs/development/PHASE14.md).

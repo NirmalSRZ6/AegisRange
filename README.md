@@ -92,7 +92,7 @@ Both investigator studies used local `qwen3-vl:4b-instruct`. The scoring criteri
 | AI | Recorded examples | Optional local inference and bounded review |
 | Storage | Browser memory and static assets | Private SQLite, local models and study files |
 
-**Research preview 0.13.0.** The local app assumes a trusted operator, uses loopback and has no login or operating-system sandbox. Keep real Windows collection disabled. Use fictional inputs only. The [open Pillow advisory](SECURITY.md) affects the Python dependency set. The static viewer contains no Python runtime.
+**Research preview 0.13.0.** The local app assumes a trusted operator, uses loopback and has no login or operating-system sandbox. Keep real Windows collection disabled. Use fictional inputs only. The original v0.13.0 tag includes a vulnerable Pillow dependency. Use the current main branch and follow [the upgrade steps](docs/development/CLEAN_INSTALLATION.md#upgrading-an-existing-checkout) for an existing environment. The static viewer contains no Python runtime.
 
 ## Windows quick start
 
@@ -133,7 +133,7 @@ docker compose stop
 npm.cmd --prefix frontend run build:static
 ```
 
-The Windows publication check passed 171 Python and 46 frontend tests using synthetic inputs and controlled integrations. Live studies have separate receipts. [Installation and recovery](docs/development/CLEAN_INSTALLATION.md) · [Verification record](docs/development/PHASE14.md) · [Known limitations](docs/development/KNOWN_LIMITATIONS.md)
+The updated suite covers 174 Python and 46 frontend tests, including report pagination and text escaping. Live studies have separate receipts. [Security review](docs/development/SECURITY_REVIEW.md) · [Installation and recovery](docs/development/CLEAN_INSTALLATION.md) · [Publication record](docs/development/PHASE14.md) · [Known limitations](docs/development/KNOWN_LIMITATIONS.md)
 
 ## Project map
 

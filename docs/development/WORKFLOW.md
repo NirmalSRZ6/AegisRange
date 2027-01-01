@@ -11,7 +11,7 @@ py -3.12 -m venv .run\check-win312
 .\.run\check-win312\Scripts\python.exe -m pip check
 ```
 
-This lock captures the exact 70 public wheels from the isolated build. Refresh it alongside the development pins after provenance review. Other platforms need their own reviewed wheels. The Windows setup script uses this hash lock. See [reconstruction](CLEAN_INSTALLATION.md) and [viewer startup](PUBLIC_DEMO.md).
+The Windows lock pins 69 wheel hashes. Refresh it alongside the development pins after provenance review. Other platforms need their own reviewed wheels. The Windows setup script uses this hash lock. See [reconstruction and upgrades](CLEAN_INSTALLATION.md) and [viewer startup](PUBLIC_DEMO.md).
 
 Use Windows PowerShell or PowerShell 7, the Python launcher with 3.12, Node 24 and npm 11. No virtual environment activation is needed. From the root run .\scripts\setup.ps1 while servers and tests are stopped. It creates backend\.venv if absent, installs the Windows wheel lock and replaces frontend node_modules with npm ci. Registry access is required during install. Keep both dependency lists and package-lock.json with the source. Do not change execution policy or elevate for normal use.
 
@@ -25,6 +25,8 @@ Run .\scripts\test.ps1 for dependency consistency, pytest, Ruff, mypy, ESLint, V
 
 ```powershell
 .\backend\.venv\Scripts\python.exe -m pip_audit -r backend\requirements-dev.txt --disable-pip --no-deps
+.\backend\.venv\Scripts\python.exe -m pip_audit -r backend\requirements.txt --disable-pip --no-deps
+.\backend\.venv\Scripts\python.exe -m pip_audit --local
 npm.cmd --prefix frontend audit
 docker compose config -q
 ```
@@ -147,6 +149,6 @@ $env:DATABASE_PATH = '.run/phase10.sqlite'
 
 Use the normal stop-dev script in another terminal. The environment override lasts for the current terminal. The study files are local only. Running scripts/evaluate_investigator.py again adds new history. It requires those specific captures and a running native API. Repeats are follow-up measurements. Preserve original holdouts.
 
-Runtime pins also include WebSockets, the numerical detection stack and ReportLab for text PDF generation. The new PDF pins are reportlab 5.2.0, pillow 13.0.0 and charset-normalizer 3.5.3. Check SECURITY.md for audit results. No hosted storage, embedding services or additional model downloads are needed.
+Runtime pins include WebSockets, the numerical detection stack and pydyf 0.13.0 for text PDFs. See [dependency review](SECURITY_REVIEW.md). The development environment retains charset-normalizer for Requests. Run both manifest audits plus a local installed-package check after dependency updates.
 
 The Windows test launcher limits Vitest to two workers for repeatability on 16 GB systems. Run separately from other builds. For the slower-connection check use node frontend/browser-states.mjs after the populated inventory pass. Its deliberate network failures are confined to the test browser.

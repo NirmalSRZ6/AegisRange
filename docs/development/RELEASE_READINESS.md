@@ -1,8 +1,8 @@
 # Release decision · 0.13.0
 
-See the [publication decision](PHASE14.md). Version 0.13.0 remains a research preview pending a supported Python dependency fix and further independent evaluation. Only the recorded static package is eligible for hosting.
+See the [publication decision](PHASE14.md). Version 0.13.0 remains a research preview pending further independent evaluation. Only the recorded static package is eligible for hosting.
 
-[Research prerelease v0.13.0](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) and the [interactive synthetic viewer](https://aegisrange.onrender.com/) are public. Hosted quality passed at the tag. The separate Python audit failed. Keep real monitoring disabled and do not deploy the lab.
+[Research prerelease v0.13.0](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) and the [interactive synthetic viewer](https://aegisrange.onrender.com/) are public. Hosted quality passed at the tag. The separate Python audit failed on that tag. Main [removes the dependency](SECURITY_REVIEW.md). Use updated main for installations. Keep real monitoring disabled and do not deploy the lab.
 
 ## Historical Phase 13 assessment
 

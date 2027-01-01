@@ -1,5 +1,7 @@
 # Publication record · AegisRange 0.13.0
 
+> This report describes the original prerelease. The [subsequent PDF dependency fix](SECURITY_REVIEW.md) applies to main. Existing installations need the [upgrade procedure](CLEAN_INSTALLATION.md#upgrading-an-existing-checkout).
+
 ## Release scope
 
 Research preview. Only the source distribution and seven-file [recorded demo](PUBLIC_DEMO.md) are eligible. The full local app assumes one trusted operator. No real Windows monitoring, remote inference, hosted database or public research API.

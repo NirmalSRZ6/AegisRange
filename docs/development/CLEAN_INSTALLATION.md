@@ -23,7 +23,24 @@ Invoke-RestMethod http://127.0.0.1:8000/api/v1/system/status
 
 The [workspace](http://127.0.0.1:5173/) and [API docs](http://127.0.0.1:8000/docs) are local. For the separate [viewer](PUBLIC_DEMO.md), use `.\scripts\start-demo.ps1` and the same stop script. Stop the native processes before Compose. Check for conflicting ports or a missing Python launcher before changing settings. Use the [workflow](WORKFLOW.md) for the installed local model or supported optional preview pairing. Never use the private endpoint launcher for these checks.
 
-## Reconstruction evidence
+## Upgrading an existing checkout
+
+The original v0.13.0 tag and older builds can leave ReportLab and Pillow installed. Stop AegisRange, preserve your local data and update the source from main. Use a fresh checkout and the normal setup above if your existing environment is shared or customized.
+
+For a dedicated AegisRange virtual environment only, run these commands in the updated project root. They target the local environment exclusively. The installation must succeed before removing the retired packages.
+
+```powershell
+.\backend\.venv\Scripts\python.exe -m pip install --only-binary=:all: --require-hashes -r backend\requirements-win312.lock
+if ($LASTEXITCODE) { throw 'Installation failed' }
+.\backend\.venv\Scripts\python.exe -m pip uninstall reportlab pillow
+.\scripts\setup.ps1
+.\scripts\test.ps1
+.\backend\.venv\Scripts\python.exe -m pip_audit --local
+```
+
+Setup rejects an existing environment with either retired module. Review any conflicts before continuing. The frontend install refreshes node_modules. For Docker, rebuild from updated source with `docker compose up --build -d --wait`. Keep the named volume. Existing containers and historical virtual environments retain their original packages until replaced.
+
+## Historical reconstruction evidence
 
 A new .run/r13 received the intended code, build inputs, manifests, tests and configuration template only. Documentation and Git metadata were unnecessary. No copied venv, node_modules, reports, model weights, original database, evidence, operator configuration or endpoint storage. The template was copied to a local .env there. A new .integrity-lab/signal.txt served as the sole purpose-made integrity fixture.
 

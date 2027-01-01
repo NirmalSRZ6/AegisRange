@@ -36,6 +36,28 @@ jobs:
         working-directory: backend
       - run: python -m pytest -q
         working-directory: backend
+  backend-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --tag aegisrange-backend:ci backend
+      - run: docker run --rm --network none aegisrange-backend:ci python -m pip --no-cache-dir check
+      - name: Verify text PDF export in the runtime image
+        run: |
+          docker run --rm --network none -i aegisrange-backend:ci python - <<'PY'
+          import os
+          from importlib.util import find_spec
+          from app.reports import pdf
+
+          assert os.getuid() != 0
+          assert find_spec("PIL") is None
+          assert find_spec("reportlab") is None
+          data = pdf("Synthetic benchmark", "TEST-1", [("Results", ["Fixture only"])])
+          assert data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF")
+          PY
   client:
     runs-on: ubuntu-latest
     timeout-minutes: 12

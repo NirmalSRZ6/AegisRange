@@ -20,7 +20,7 @@ The evidence column links to verification or states that no work has been author
 | 11 · Optional endpoint monitoring | PARTIALLY VERIFIED | Separate Windows adapter, demo and integrity lab | Verify consent, isolation and cancellation | [Verification](ENDPOINT.md) | Real reads require separate approval. Sysmon absent |
 | 12 · Dashboard and UI | PASSED within tested scope | Shell, analytics and investigations | Real browser, keyboard and responsive checks | [Final verification](PHASE12.md) | Full accessibility conformance unverified |
 | 13 · Final engineering | PARTIALLY VERIFIED | Scoped review study, guarded standalone demo, local quality and source packaging | Local functionality and isolated viewer, documented scientific and dependency limits | [Engineering](PHASE13.md) and [acceptance](RELEASE_READINESS.md) | Pillow advisory, fresh AgentShield unavailable, experimental AI |
-| 14 · Source and recorded viewer | PARTIALLY VERIFIED | MIT source, static bundle, gallery and workflows | Review privacy, published source, CI, hosted playback and fresh install | [Publication record](PHASE14.md) | Open Python advisory. See current checks. |
+| 14 · Source and recorded viewer | PARTIALLY VERIFIED | MIT source, static bundle, gallery and workflows | Review privacy, published source, CI, hosted playback and fresh install | [Publication record](PHASE14.md) | Original tag affected. See [remediation on main](SECURITY_REVIEW.md). |
 
 ## Phase 5
 
@@ -68,4 +68,8 @@ Authorized for local work only. Preflight found 198 untracked files on unborn ma
 
 ## Phase 14 · Publication
 
-The [public source](https://github.com/NirmalSRZ6/AegisRange), [recorded viewer](https://aegisrange.onrender.com/) and [0.13.0 research prerelease](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) are available. Quality passed on the tag. The Python audit remains red. See [publication evidence](PHASE14.md) and [current checks](https://github.com/NirmalSRZ6/AegisRange/actions). The full lab remains local. This concludes the planned release scope.
+The [public source](https://github.com/NirmalSRZ6/AegisRange), [recorded viewer](https://aegisrange.onrender.com/) and [0.13.0 research prerelease](https://github.com/NirmalSRZ6/AegisRange/releases/tag/v0.13.0) are available. Quality passed on the tag. The Python audit failed at that tag. See [publication evidence](PHASE14.md) and [current checks](https://github.com/NirmalSRZ6/AegisRange/actions). The full lab remains local. This concludes the planned release scope.
+
+## Phase 14 maintenance · Text PDF exports
+
+Removed ReportLab and Pillow from main. Refreshed all three Python manifests and added PDF content, pagination and dependency checks. Existing installations need the [upgrade procedure](CLEAN_INSTALLATION.md#upgrading-an-existing-checkout). See [dependency evidence](SECURITY_REVIEW.md) and the [current GitHub checks](https://github.com/NirmalSRZ6/AegisRange/actions).

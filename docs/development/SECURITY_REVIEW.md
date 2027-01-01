@@ -1,4 +1,22 @@
-# Defensive review · 31 December 2026
+# Dependency maintenance · 1 January 2027
+
+## PDF dependency change on main
+
+[The original audit](https://github.com/NirmalSRZ6/AegisRange/actions/runs/53095030675) reported CVE-2026-137940 in Pillow 13.0.0. The [maintainer advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) lists 13.1.0 as patched. PyPI offered 13.0.0 at review. ReportLab was the only installed consumer, used for plain text and geometric fills.
+
+The replacement [pydyf 0.13.0](https://pypi.org/project/pydyf/0.13.0/) is a BSD-3-Clause Python PDF writer with no required runtime dependencies. Reviewed the official wheel metadata, license and string serialization. The downloaded wheel matched SHA-256 `85b28a3af8c35e6fe1415f2b3f1d6851cb3b52f53592c2cda4db9a00a8979677`. Both removed packages are absent from the runtime, development and Windows hash manifests. Requests still needs charset-normalizer in the development environment.
+
+Only fixed fonts and drawing operators are used. Report values use literal-string escaping. The current PDF still replaces non-ASCII body text with question marks. JSON remains the exact-text export. The static demo has no PDF endpoint.
+
+## Verification
+
+The [test suite](../../backend/tests/test_reports.py) checks page counts, cross-reference offsets, literal escaping, long lines, stable output, repeated headers, page numbers, row order and pin agreement. Existing API fixtures exercise all three exports. [Quality](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/quality.yml) also tests a non-root Linux image without network access during the smoke test. [Dependency audits](https://github.com/NirmalSRZ6/AegisRange/actions/workflows/dependencies.yml) check both Python pin sets and npm. No advisory exclusions were added.
+
+Local verification used a new Windows Python 3.12 virtual environment with 69 hash-checked packages. The runtime manifest, development manifest and installed environment each returned no known vulnerabilities from pip-audit. pip check passed. The three synthetic API downloads each produced two A4 pages with no embedded JavaScript. Poppler rendered all six pages for review. Its local font configuration warned about Symbol and ArialUnicode. The reports use Helvetica, Helvetica-Bold and Courier. None of the rendered pages showed missing text.
+
+See [upgrade steps](CLEAN_INSTALLATION.md#upgrading-an-existing-checkout). Prior tags, existing images and previously created virtual environments do not change automatically.
+
+## Historical defensive review · 31 December 2026
 
 Scope is a single trusted Windows operator, local synthetic research and a separately launched recorded viewer. This is a source and functional review. It does not certify isolation, third-party code or host security.
 

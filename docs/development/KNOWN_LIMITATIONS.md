@@ -8,12 +8,12 @@ The free static site depends on the provider's included build and transfer allow
 
 ## P2 · Important
 
-- Pillow 13.0.0 remains flagged. See the [dependency review](SECURITY_REVIEW.md) before using reports or considering any release. The viewer serves JSON only.
+- The v0.13.0 tag and unmodified older environments include Pillow 13.0.0. Main uses a different PDF writer. Follow [upgrade instructions](CLEAN_INSTALLATION.md#upgrading-an-existing-checkout) before reusing a local installation.
 - A compatible live AgentShield instance was unavailable at the authorized paths. Mocked contracts cannot attest to the current service. Arbitrary content analysis and redaction are unsupported.
 - The model failed three held-out questions. Keep human review mandatory, retain evidence links and distinguish application guidance from inference. Question parsing is limited and only scoped evidence is visible.
 - Synthetic training does not demonstrate real-world detection. The long-window challenge produced 24/24 false alarms and 19/24 misses for the behaviour forest. Short-history abstention reduces coverage. Live paired evidence spans two families.
 - All native data is trusted workstation data. There is no multi-user authentication, role separation or process sandbox. Retention does not imply secure erasure. Real Windows collection is unauthorized and unverified.
-- Source sharing requires a separate decision about author metadata, license and unresolved advisories. There is no hosted access control, certification, independent security assessment or deployment verification.
+- Only the reviewed synthetic viewer is publicly hosted. The local operator service has no production access control or independent security certification.
 
 ## P3 · Maintenance
 

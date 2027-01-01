@@ -6,7 +6,11 @@ The [security review](docs/development/SECURITY_REVIEW.md) describes the one-ope
 
 Windows metadata collection is locked by default. No authorization for real records is implied by access to this repository. [Session and retention controls](docs/development/ENDPOINT.md) require an explicit operator, restricted startup mode and selected channels. The separate local database contains sensitive metadata if used. Restrict workstation access. SQLite retention and logical clearing do not ensure physical erasure. Never share the project data directory, ignored files or session codes. A same-account process is outside the protection model.
 
-The rebuilt environment and installed pins retain CVE-2026-137940. The [maintainer advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) identifies 13.1.0 as patched. Our package index offered through 13.0.0. Keep the finding open and retest rendering and dependencies when a supported release is installable.
+## PDF dependency remediation on main
+
+The original v0.13.0 tag pins Pillow 13.0.0 through ReportLab. [CVE-2026-137940](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) affects that version. The current main branch removes both packages and uses pydyf for text PDFs. The public viewer has no Python environment.
+
+Use [the Windows upgrade procedure](docs/development/CLEAN_INSTALLATION.md#upgrading-an-existing-checkout) or install main in a new checkout. Installing updated pins alone can leave old packages behind. Rebuild existing backend images before reuse. Do not run old copies as a substitute for the updated application. See [verification and provenance](docs/development/SECURITY_REVIEW.md).
 
 AegisRange is for local synthetic research. Environment ownership separates records within the application. It provides no operating-system sandbox or protection against another local API client. The application has no login and no production security boundary. Keep both listeners on loopback. Do not use tunnels, port forwarding or shared hosting. Do not put real secrets, real telemetry or personal data in this workspace.
 
@@ -30,4 +34,4 @@ Only use synthetic questions and notes. Questions persist in SQLite and in AI ex
 
 The local assistant reads a bounded verified projection. It has no tools. One model operation runs at a time. Validated exact values can still be irrelevant. Treat interpretations and advice as review suggestions. Conversation history is for display and is excluded from later model inputs. The application records local views and maintains investigation messages separately. Replay never calls a service. Retained data can grow and no automatic research purge runs.
 
-The 0.10.0 Python audit reported Pillow 13.0.0, CVE-2026-137940. See the [upstream advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9) and [CVE entry](https://access.redhat.com/security/cve/cve-2026-137940). ReportLab requires Pillow. The text-only export uses no image uploads or ImageMath. The audit listed no fixed version. Keep image input disabled and review the pin again before updating dependencies or adding image support. npm audit returned zero findings.
+Keep image input disabled. The report writer supports text only. No audit exceptions are required.

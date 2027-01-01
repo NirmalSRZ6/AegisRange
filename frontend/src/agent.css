@@ -1,0 +1,20 @@
+.agentGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px}
+.agent textarea{display:block;width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;font-weight:400;margin:7px 0 10px;resize:vertical}
+.agent label{display:block;margin-top:16px}
+.agent a{color:var(--blue);text-decoration:underline}
+.agent .primary svg{color:white}
+.agent .answer{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
+.agent .entry{margin:0;padding:8px 0}
+.agent code,.agent .model p{margin:4px 0}
+.agent .progress,.agent li,.agent span:not(.tag){font-size:13px;color:var(--muted)}
+.agent .progress{margin-top:12px}
+.agent li{padding:7px 0;border-bottom:1px solid var(--line)}
+.agent li span{color:var(--blue);margin-right:6px}
+.agent li b{color:var(--ink)}
+.agent .review{padding:16px;background:var(--tint);margin-top:14px;border-radius:10px}
+.agent .review h4{margin-top:0}
+.agent .review>div{margin-top:10px}
+.agent .review b{text-transform:capitalize}
+.agent .history label{flex:1 1 180px}
+.agent .history .choice{width:100%;display:grid}
+@media(max-width:970px){.agentGrid{grid-template-columns:1fr;gap:0}}

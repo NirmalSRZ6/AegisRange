@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AegisRange API</title>
+<style>body{max-width:45rem;margin:8vh auto;padding:1rem;font:16px system-ui;color:#142746}button{display:block;margin:12px 0;padding:12px;background:#ebf4ff;border:1px solid #bccfde;border-radius:6px;cursor:pointer}pre{white-space:pre-wrap}</style>
+<h1>AegisRange API</h1><a href="/openapi.json">OpenAPI schema</a><p>Select a GET request to run it locally. See the schema for parameterized requests and lifecycle commands.</p><main></main><pre aria-live="polite"></pre>
+<script type="module">
+const schema=await (await fetch('/openapi.json')).json()
+for(const path of Object.keys(schema.paths)){
+ if(path.includes('{')||!schema.paths[path].get)continue
+ const b=document.createElement('button')
+ b.textContent='GET '+path
+ b.onclick=async()=>{const r=await fetch(path);document.querySelector('pre').textContent=r.status+' '+JSON.stringify(await r.json(),null,2)}
+ document.querySelector('main').append(b)
+}
+</script></html>

@@ -1,0 +1,48 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'msedge',headless:true})
+try{
+const p=await b.newPage({viewport:{width:1440,height:900}})
+p.setDefaultTimeout(30000)
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+const click=async name=>p.getByText(name,{exact:true}).first().click()
+const check=async name=>p.getByText(name,{exact:true}).first().waitFor()
+const shot=async name=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)); await p.screenshot({path:'.run/'+name+'.png'})}
+const save=async (button,file)=>{const [d]=await Promise.all([p.waitForEvent('download'),click(button)]);await d.saveAs('.run/output/pdf/'+file);console.log(d.suggestedFilename())}
+await p.goto('http://127.0.0.1:5173/forensics')
+await p.locator('select[name=key]').selectOption('55fc5d66-52ed-42a7-a187-417a12a4f166')
+const start=performance.now()
+await click('Collect evidence')
+await check('Evidence Details')
+console.log('Capture and load',performance.now()-start,p.url())
+const verify=performance.now()
+await click('Verify collection')
+await check('Collection · VERIFIED')
+console.log('Verify and refresh',performance.now()-verify)
+await click('Verify item')
+await p.getByText(/Item .* · VERIFIED/).waitFor()
+await p.waitForLoadState('networkidle')
+const requests=[]
+p.on('request',r=>requests.push(r.url()))
+await click('Play')
+await click('Restart')
+await click('Next event')
+await click('Previous event')
+await click('Jump to alert')
+await click('Jump to policy')
+await p.getByLabel('Speed').selectOption('5')
+await p.getByLabel('Category').selectOption('policy')
+await shot('replay')
+assert.deepEqual(requests,[])
+await p.getByLabel('Investigation note').fill('Confirmed the recorded policy decision')
+await click('Add note')
+await p.getByText(/NOTE_ADDED/).first().waitFor()
+for(const [k,file] of Object.entries({PDF:'forensics.pdf',ZIP:'case.zip',CSV:'timeline.csv',JSON:'manifest.json'}))await save('Download '+k,file)
+await p.getByLabel('Use dark theme').click()
+await p.setViewportSize({width:375,height:860})
+await shot('replay-mobile')
+console.log('Replay isolated and downloads passed')
+assert.deepEqual(errors,[])
+}finally{await b.close()}

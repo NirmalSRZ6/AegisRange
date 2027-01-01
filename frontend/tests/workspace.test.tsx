@@ -1,0 +1,70 @@
+import {it,expect,vi,afterEach} from 'vitest'
+import {render,screen,fireEvent,cleanup,within} from '@testing-library/react'
+import '@testing-library/jest-dom/vitest'
+import {MemoryRouter} from 'react-router-dom'
+import App from '../src/App'
+import {Grid,CopyValue,Modal} from '../src/Kit'
+const show=()=>render(<MemoryRouter><App/></MemoryRouter>)
+afterEach(()=>{cleanup();vi.unstubAllGlobals();localStorage.clear()})
+it('persists the collapsed rail, exposes current links and handles page search',()=>{
+ show()
+ expect(screen.getByRole('link',{name:'Overview'})).toHaveAttribute('aria-current','page')
+ fireEvent.click(screen.getByLabelText('Collapse sidebar'))
+ cleanup();show()
+ fireEvent.click(screen.getByLabelText('Expand sidebar'))
+ fireEvent.keyDown(window,{ctrlKey:true,key:'k'})
+ fireEvent.change(screen.getByLabelText('Search pages'),{target:{value:'settings'}})
+ fireEvent.click(within(screen.getByRole('dialog')).getByText('Settings'))
+ expect(screen.queryByRole('dialog')).toBeNull()
+ expect(screen.getByText('Workspace preferences')).toBeVisible()
+ fireEvent.click(screen.getByLabelText('Open navigation'))
+ expect(within(screen.getByRole('dialog')).getByText('Settings')).toHaveAttribute('aria-current','page')
+ fireEvent.click(screen.getByLabelText('Close details'))
+})
+it('sorts numeric cells, filters and preserves at least one column',()=>{
+ render(<Grid name="events" rows={[10,2]} identity={String} cols={[{name:'Number',value:n=>n},{name:'Label',value:n=>'Row '+n}]}/>)
+ fireEvent.click(screen.getByRole('button',{name:'Number'}))
+ expect(screen.getAllByRole('cell')[0]).toHaveTextContent('2')
+ fireEvent.click(screen.getByRole('button',{name:'Number'}))
+ expect(screen.getAllByRole('cell')[0]).toHaveTextContent('10')
+ fireEvent.change(screen.getByLabelText('Filter events'),{target:{value:'Row 2'}})
+ expect(screen.getByText('1 of 2 rows')).toBeVisible()
+ fireEvent.click(screen.getByText('Columns'))
+ fireEvent.click(screen.getByLabelText('Label'))
+ expect(screen.getByLabelText('Number')).toBeDisabled()
+ fireEvent.click(screen.getByText('Compact'))
+ expect(screen.getByText('Compact')).toHaveAttribute('aria-pressed','true')
+})
+it('copies a selected digest only after explicit action and closes a drawer',async()=>{
+ const copy=vi.fn().mockResolvedValue(undefined),close=vi.fn()
+ vi.stubGlobal('navigator',{clipboard:{writeText:copy}})
+ render(<Modal title="Review" side close={close}><CopyValue value="abc"/></Modal>)
+ expect(copy).not.toHaveBeenCalled()
+ fireEvent.click(screen.getByLabelText('Copy abc'))
+ expect(await screen.findByText('Copied')).toBeVisible()
+ expect(copy).toHaveBeenCalledWith('abc')
+ fireEvent.click(screen.getByLabelText('Close details'))
+ expect(close).toHaveBeenCalledOnce()
+})
+const empty={counts:{events:0,alerts:0,active:0,incidents:0,verified:0},checked:'2026-12-12T01:00:00Z',start:'2026-12-12T00:48:00Z',seconds:30,severity:{},detectors:{},recent:[],trials:[],evaluation:{},series:{}}
+it('recovers a failed overview and labels empty data',async()=>{
+ let fail=true
+ vi.stubGlobal('fetch',vi.fn(async()=>{if(fail)throw new TypeError();return Response.json(empty)}))
+ show()
+ expect(screen.getByText(/Reading research/)).toBeVisible()
+ await screen.findByRole('alert')
+ fail=false;fireEvent.click(screen.getByText('Try again'))
+ expect(await screen.findByText('Start with a simulation')).toBeVisible()
+ expect(screen.getByText('No events in this interval.')).toBeVisible()
+})
+it('renders actual counts and a time-filtered event link for each interval',async()=>{
+ const api=vi.fn(async()=>Response.json({...empty,counts:{...empty.counts,events:47},series:{local:[47,...Array(23).fill(0)]}}))
+ vi.stubGlobal('fetch',api)
+ show()
+ expect(await screen.findByText('47 events')).toBeVisible()
+ const chart=screen.getByRole('group',{name:/Events by time/})
+ expect(within(chart).getAllByRole('link')).toHaveLength(24)
+ expect(within(chart).getByLabelText(/Local AI 47/).getAttribute('href')).toContain('since=2026-12-12T00:48:00')
+ fireEvent.change(screen.getByLabelText('Activity window'),{target:{value:'week'}})
+ await vi.waitFor(()=>expect(api.mock.calls.flat().join(' ')).toContain('span=week'))
+})

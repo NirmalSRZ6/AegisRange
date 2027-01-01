@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#f2f6f8;--sheet:white;--ink:#12283d;--muted:#445d72;--edge:#cad8df;--accent:#006758;--active:#def6ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1521;--sheet:#132233;--ink:#eff7ff;--muted:#bfcede;--edge:#394d61;--accent:#73e1cd;--active:#133b40}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:1190px;margin:auto;padding:0 4% 4rem}
+nav,header,.bar,.counts{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header{border-bottom:1px solid var(--edge);padding:1rem 0}
+header strong{font-size:1.3rem}
+header span{color:var(--accent)}
+header .source{margin-left:auto;background:transparent;border-color:transparent;text-decoration:none}
+h1{font-size:clamp(1.9rem,4vw,2.5rem);letter-spacing:-.04em;margin:1.5rem 0 0}
+h2,h3{margin:.5rem 0}
+p{color:var(--muted);margin:.3rem 0 1rem}
+nav,.bar{margin:1rem 0}
+button,input,a{border:1px solid var(--edge);padding:.55rem .75rem;border-radius:7px;font:inherit;background:var(--sheet);color:inherit;min-height:44px;max-width:100%}
+input{accent-color:var(--accent);min-width:0;flex:1}
+a,button{cursor:pointer;display:inline-block;font-weight:600}
+button:disabled{cursor:default;opacity:.6}
+button:hover,a:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true],a{color:var(--accent);background:var(--active);border-color:var(--accent)}
+.counts,article,aside{padding:clamp(14px,2vw,24px);background:var(--sheet);border-radius:12px;border:1px solid var(--edge);min-width:0}
+.counts div{flex:1;color:var(--muted)}
+.counts strong{display:block;color:var(--ink);font-size:1.75rem;font-variant-numeric:tabular-nums}
+.columns{display:grid;grid-template-columns:275px 1fr;gap:1rem;align-items:start}
+aside button,aside input{display:block;text-align:left;width:100%;margin-top:.6rem}
+small,time,dt{display:block;color:var(--muted);font-size:.875rem;font-weight:500}
+.timeline{display:grid;gap:.35rem;max-height:18rem;overflow:auto;padding:5px}
+.timeline button{display:grid;grid-template-columns:9rem 6rem 1fr;text-align:left;font-weight:400;align-items:center}
+time{font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.6rem}
+dt{text-transform:capitalize}
+dd{margin:0;font-weight:600}
+article section{border-top:1px solid var(--edge);margin-top:1rem;padding-top:.65rem}
+article strong,code{color:var(--accent)}
+table{width:100%;text-align:left;border-collapse:collapse}
+th,td{padding:.8rem .4rem;border-bottom:1px solid var(--edge)}
+@media(max-width:840px){.columns{display:block}aside{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}aside label{width:100%}aside button{width:auto;flex:1 1 120px;font-size:.9rem}}
+@media(max-width:600px){.timeline button{grid-template-columns:1fr 1fr}.timeline span{grid-column:span 2}.counts div{flex-basis:45%}nav button{flex:1;padding:.35rem;font-size:.9rem}header span{order:1}table{font-size:.87rem}.bar input{flex-basis:100%}}
+
+:root[data-theme=light]{color-scheme:light;--bg:#f2f6f8;--sheet:white;--ink:#12283d;--muted:#445d72;--edge:#cad8df;--accent:#006758;--active:#def6ef}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1521;--sheet:#132233;--ink:#eff7ff;--muted:#bfcede;--edge:#394d61;--accent:#73e1cd;--active:#133b40}
+header span{font-weight:600;font-size:.89rem}
+main{max-width:1280px}
+.counts{background:#0e2438;gap:16px;border:0}
+.counts div{color:#c3d9e5;font-weight:500;padding:0 .6rem;border-left:2px solid #207575}
+.counts strong{color:#77edd3;line-height:1.15;font-size:2rem}
+aside>small{color:var(--accent);font-weight:600;margin-bottom:.8rem}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0}
+.filters button{font-size:.88rem;min-height:40px;padding:.4rem .65rem}
+figure{margin:1rem 0;border:1px solid var(--edge);border-radius:12px;padding:1rem}
+figcaption{color:var(--muted);margin-bottom:1rem}
+.measure{display:grid;grid-template-columns:10rem 1fr 2rem;align-items:center;gap:1rem;margin:.75rem 0}
+.measure svg{width:100%;min-height:12px}
+@media(max-width:640px){header span{width:100%;order:0}header .source{margin-left:0;padding:4px}header button{font-size:14px;padding:.4rem}.measure{grid-template-columns:1fr 2rem;gap:.2rem}.measure strong{grid-column:1/-1}.counts{gap:.8rem}.counts strong{font-size:1.5rem}.filters button{flex:auto;min-height:44px}.timeline button{font-size:.92rem}aside>small{margin:0}}

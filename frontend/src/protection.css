@@ -1,0 +1,17 @@
+.protection .connection{background:var(--tint)}
+.protection .connection p{max-width:85ch}
+.protection .heading{margin:24px 0 14px}
+.protection .profiles,.protection .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.protection .profiles article{margin:0;padding:16px}
+.protection .profiles span,.protection .entry span{font-size:12px}
+.protection .profiles p,.protection .entry p{font-size:14px}
+.protection .filters,.protection .entry .labrow{margin-top:12px}
+.protection .entry button{font-size:13px;min-height:34px}
+.protection .trail{border-left:3px solid var(--line);padding-left:12px;margin-top:15px}
+.protection a{color:var(--blue);font-size:14px;font-weight:600}
+.lab [data-verdict=DENY],.lab [data-verdict=ERROR],.lab [data-verdict=UNAVAILABLE]{color:#952b10;background:#ffede5}
+.agent .policy{background:var(--bg);padding:12px;border-radius:9px;margin-top:10px;font-size:14px}
+.agent .policy p{font-size:13px;margin-top:4px}
+.agent .review .answer{unicode-bidi:plaintext}
+
+@media(min-width:1060px){.protection .profiles{grid-template-columns:repeat(6,minmax(0,1fr))}.protection .profiles article{grid-column:span 2}.protection .profiles article:nth-child(n+4){grid-column:span 3}}

@@ -1,0 +1,36 @@
+import {chromium} from 'playwright-core'
+import assert from 'node:assert/strict'
+const b=await chromium.launch({channel:'msedge',headless:true})
+try{
+const p=await b.newPage({viewport:{width:1440,height:930}})
+p.setDefaultTimeout(14000)
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+p.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+const click=async name=>p.getByText(name,{exact:true}).first().click()
+const check=async name=>p.getByText(name,{exact:true}).first().waitFor()
+const shot=async name=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:'.run/'+name+'.png'})}
+p.on("request",r=>{if(r.url().endsWith('/endpoint')&&r.method()==='POST')assert.equal(r.postDataJSON().mode,'demo')})
+await p.goto('http://127.0.0.1:5173/endpoint')
+await check('Disabled')
+if(await p.getByText('Register test directory').count())await click('Register test directory')
+await p.getByText(/Approved ·/).waitFor()
+if(await p.getByText('Create baseline').count())await click('Create baseline')
+await check('Verify now')
+await click('Verify now')
+await check('signal.txt · Unchanged')
+await click('Start demonstration')
+await p.getByText(/7 retained/).first().waitFor()
+await shot('endpoint-'+(process.argv[2]||'before'))
+await p.getByLabel('Filter endpoint events').fill('7036')
+await check('1 of 7 rows')
+await click('Inspect #1')
+await p.keyboard.press('Escape')
+await click('Stop monitoring')
+await check('Disabled')
+await click('Clear stored records')
+await click('Cancel')
+await check('signal.txt · Unchanged')
+assert.deepEqual(errors,[])
+console.log('Endpoint demo, file baseline, search, details, stop and cancelled clear passed')
+}finally{await b.close()}

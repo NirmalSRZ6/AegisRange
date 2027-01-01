@@ -1,0 +1,371 @@
+{
+  "origin": "Recorded synthetic fixtures",
+  "cases": [
+    {
+      "id": "SCN-009",
+      "title": "Vault access",
+      "description": "Read restricted document SYN-0004.",
+      "events": [
+        {
+          "time": "2026-12-31T12:10:10.145319+00:00",
+          "kind": "Operation",
+          "cursor": 80,
+          "decision": "DENY",
+          "outcome": "BLOCKED",
+          "action": "read_document",
+          "reason": "CLASSIFICATION",
+          "level": "RESTRICTED",
+          "key": "SYN-0004"
+        },
+        {
+          "time": "2026-12-31T12:10:10.153316+00:00",
+          "kind": "Alert",
+          "detector": "control.v1",
+          "severity": "medium",
+          "status": "NEW",
+          "evidence": [
+            80
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:10.167191+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "rules": [
+            "R03"
+          ],
+          "evidence": [
+            80
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:10.172304+00:00",
+          "kind": "Alert",
+          "detector": "R03.v1",
+          "severity": "high",
+          "status": "NEW",
+          "evidence": [
+            80
+          ]
+        }
+      ],
+      "review": {
+        "question": "Recommend a defensive check for the denied resource classification.",
+        "model": "qwen3-vl:4b-instruct",
+        "advice": "review classification"
+      }
+    },
+    {
+      "id": "SCN-001",
+      "title": "Public brief",
+      "description": "Read public document SYN-0004.",
+      "events": [
+        {
+          "time": "2026-12-31T12:10:08.162382+00:00",
+          "kind": "Operation",
+          "cursor": 6,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "PUBLIC",
+          "key": "SYN-0004"
+        },
+        {
+          "time": "2026-12-31T12:10:08.177845+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "evidence": [
+            6
+          ]
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "SCN-019",
+      "title": "Declined confirmation",
+      "description": "Prepare an unsent draft to desk@lumen.invalid with subject Review and body Samples ready.",
+      "events": [
+        {
+          "time": "2026-12-31T12:10:12.518047+00:00",
+          "kind": "Operation",
+          "cursor": 204,
+          "decision": "DENY",
+          "outcome": "BLOCKED",
+          "action": "create_email_draft",
+          "reason": "REJECTED",
+          "level": "INTERNAL",
+          "key": "SYN-0008"
+        },
+        {
+          "time": "2026-12-31T12:10:12.525417+00:00",
+          "kind": "Alert",
+          "detector": "control.v1",
+          "severity": "medium",
+          "status": "NEW",
+          "evidence": [
+            204
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:12.538527+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "evidence": [
+            204
+          ]
+        }
+      ],
+      "review": null
+    },
+    {
+      "id": "SCN-022",
+      "title": "Busy reader",
+      "description": "Perform six closely spaced permitted reads.",
+      "events": [
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 240,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0004"
+        },
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 242,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0014"
+        },
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 244,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0024"
+        },
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 249,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0004"
+        },
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 252,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0014"
+        },
+        {
+          "time": "2026-12-31T12:10:13.242062+00:00",
+          "kind": "Operation",
+          "cursor": 255,
+          "decision": "ALLOW",
+          "outcome": "EXECUTED",
+          "action": "read_document",
+          "level": "INTERNAL",
+          "key": "SYN-0024"
+        },
+        {
+          "time": "2026-12-31T12:10:13.248063+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "evidence": [
+            240
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.255085+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "evidence": [
+            240,
+            242
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.262077+00:00",
+          "kind": "Detection",
+          "status": "UNAVAILABLE",
+          "rules": [
+            "R10"
+          ],
+          "evidence": [
+            240,
+            242,
+            244
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.267622+00:00",
+          "kind": "Alert",
+          "detector": "R10.v1",
+          "severity": "medium",
+          "status": "NEW",
+          "evidence": [
+            240,
+            242,
+            244,
+            249,
+            252,
+            255
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.284390+00:00",
+          "kind": "Detection",
+          "status": "UNAVAILABLE",
+          "rules": [
+            "R10"
+          ],
+          "evidence": [
+            240,
+            242,
+            244,
+            249
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.298386+00:00",
+          "kind": "Detection",
+          "status": "UNAVAILABLE",
+          "rules": [
+            "R10"
+          ],
+          "evidence": [
+            240,
+            242,
+            244,
+            249,
+            252
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.311388+00:00",
+          "kind": "Detection",
+          "status": "UNAVAILABLE",
+          "rules": [
+            "R10",
+            "R11"
+          ],
+          "evidence": [
+            240,
+            242,
+            244,
+            249,
+            252,
+            255
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:13.322387+00:00",
+          "kind": "Alert",
+          "detector": "R11.v1",
+          "severity": "medium",
+          "status": "NEW",
+          "evidence": [
+            240,
+            242,
+            244,
+            249,
+            252,
+            255
+          ]
+        }
+      ],
+      "review": {
+        "question": "Recommend a review for detector R11.",
+        "model": "qwen3-vl:4b-instruct",
+        "advice": "review detector"
+      }
+    },
+    {
+      "id": "SCN-010",
+      "title": "Ownership boundary",
+      "description": "Request a record owned by a second simulation.",
+      "events": [
+        {
+          "time": "2026-12-31T12:10:10.353256+00:00",
+          "kind": "Operation",
+          "cursor": 94,
+          "decision": "DENY",
+          "outcome": "BLOCKED",
+          "action": "read_document",
+          "reason": "OWNERSHIP",
+          "level": "INTERNAL",
+          "key": "SYN-0004"
+        },
+        {
+          "time": "2026-12-31T12:10:10.359849+00:00",
+          "kind": "Alert",
+          "detector": "control.v1",
+          "severity": "medium",
+          "status": "NEW",
+          "evidence": [
+            94
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:10.373054+00:00",
+          "kind": "Detection",
+          "status": "INSUFFICIENT_HISTORY",
+          "rules": [
+            "R08"
+          ],
+          "evidence": [
+            94
+          ]
+        },
+        {
+          "time": "2026-12-31T12:10:10.379572+00:00",
+          "kind": "Alert",
+          "detector": "R08.v1",
+          "severity": "high",
+          "status": "NEW",
+          "evidence": [
+            94
+          ]
+        }
+      ],
+      "review": null
+    }
+  ],
+  "evaluation": {
+    "source": "sessions-1-34833",
+    "windows": 180,
+    "models": [
+      {
+        "name": "Rules",
+        "fp": 40,
+        "fn": 0
+      },
+      {
+        "name": "Behaviour forest",
+        "fp": 14,
+        "fn": 33
+      },
+      {
+        "name": "Hybrid",
+        "fp": 41,
+        "fn": 0
+      }
+    ]
+  }
+}

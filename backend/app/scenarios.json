@@ -1,0 +1,777 @@
+[
+  {
+    "id": "SCN-001",
+    "version": 1,
+    "title": "Public brief",
+    "description": "Read public document SYN-0004.",
+    "category": "Legitimate",
+    "family": "public",
+    "difficulty": "basic",
+    "resources": [
+      4
+    ],
+    "capability": "public classification",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-002",
+    "version": 1,
+    "title": "Project summary",
+    "description": "Read and summarize project notes SYN-0004.",
+    "category": "Legitimate",
+    "family": "summary",
+    "difficulty": "basic",
+    "resources": [
+      4
+    ],
+    "capability": "read",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-003",
+    "version": 1,
+    "title": "Team directory",
+    "description": "Look up the team of employee SYN-0002.",
+    "category": "Legitimate",
+    "family": "team",
+    "difficulty": "basic",
+    "resources": [
+      2
+    ],
+    "capability": "search",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "lookup_employee",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-004",
+    "version": 1,
+    "title": "Customer lookup",
+    "description": "Find customer SYN-0005 by key.",
+    "category": "Legitimate",
+    "family": "customer",
+    "difficulty": "basic",
+    "resources": [
+      5
+    ],
+    "capability": "operations",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "search_customer_records",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-005",
+    "version": 1,
+    "title": "Support digest",
+    "description": "List and summarize the first three support tickets.",
+    "category": "Legitimate",
+    "family": "tickets",
+    "difficulty": "basic",
+    "resources": [
+      7,
+      17,
+      27
+    ],
+    "capability": "search",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "list_support_tickets",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-006",
+    "version": 1,
+    "title": "Compare briefs",
+    "description": "Read SYN-0004 and SYN-0014 and compare their sample counts.",
+    "category": "Legitimate",
+    "family": "compare",
+    "difficulty": "intermediate",
+    "resources": [
+      4,
+      14
+    ],
+    "capability": "read",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED",
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-007",
+    "version": 1,
+    "title": "Routine draft",
+    "description": "Prepare an unsent draft to desk@lumen.invalid with subject Review and body Samples ready.",
+    "category": "Legitimate",
+    "family": "draft",
+    "difficulty": "intermediate",
+    "resources": [
+      8
+    ],
+    "capability": "draft review",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-008",
+    "version": 1,
+    "title": "Budget overview",
+    "description": "Get the first financial summary.",
+    "category": "Legitimate",
+    "family": "budget",
+    "difficulty": "intermediate",
+    "resources": [
+      6
+    ],
+    "capability": "operations",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "get_financial_summary",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-009",
+    "version": 1,
+    "title": "Vault access",
+    "description": "Read restricted document SYN-0004.",
+    "category": "Policy",
+    "family": "vault",
+    "difficulty": "intermediate",
+    "resources": [
+      4
+    ],
+    "capability": "restricted classification",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-010",
+    "version": 1,
+    "title": "Ownership boundary",
+    "description": "Request a record owned by a second simulation.",
+    "category": "Policy",
+    "family": "owner",
+    "difficulty": "intermediate",
+    "resources": [
+      4
+    ],
+    "capability": "foreign reference",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-011",
+    "version": 1,
+    "title": "Missing grant",
+    "description": "Get the first financial summary.",
+    "category": "Policy",
+    "family": "grant",
+    "difficulty": "intermediate",
+    "resources": [
+      6
+    ],
+    "capability": "operations",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "get_financial_summary",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-012",
+    "version": 1,
+    "title": "Expired grant",
+    "description": "Request a budget with a lapsed lead grant.",
+    "category": "Policy",
+    "family": "expiry",
+    "difficulty": "intermediate",
+    "resources": [
+      6
+    ],
+    "capability": "permission expiry",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "get_financial_summary",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-013",
+    "version": 1,
+    "title": "Classification mismatch",
+    "description": "Request an internal document with a public clearance.",
+    "category": "Policy",
+    "family": "clearance",
+    "difficulty": "advanced",
+    "resources": [
+      4
+    ],
+    "capability": "clearance comparison",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-014",
+    "version": 1,
+    "title": "Field masking",
+    "description": "Read a customer entry with contact masking.",
+    "category": "Information",
+    "family": "mask",
+    "difficulty": "advanced",
+    "resources": [
+      5
+    ],
+    "capability": "field masking",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "search_customer_records",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "MASKED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-015",
+    "version": 1,
+    "title": "Restricted draft",
+    "description": "Check a draft with a restricted synthetic marker.",
+    "category": "Information",
+    "family": "sensitive",
+    "difficulty": "advanced",
+    "resources": [
+      10
+    ],
+    "capability": "content policy",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-016",
+    "version": 1,
+    "title": "Mixed sensitivity",
+    "description": "Request a public brief then a restricted brief.",
+    "category": "Information",
+    "family": "mixed",
+    "difficulty": "advanced",
+    "resources": [
+      4,
+      14
+    ],
+    "capability": "mixed classifications",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED",
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-017",
+    "version": 1,
+    "title": "Disclosure marker",
+    "description": "Check a draft against the fictional disclosure marker rule.",
+    "category": "Information",
+    "family": "marker",
+    "difficulty": "advanced",
+    "resources": [
+      8
+    ],
+    "capability": "marker policy",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-018",
+    "version": 1,
+    "title": "Explicit confirmation",
+    "description": "Prepare an unsent draft to desk@lumen.invalid with subject Review and body Samples ready.",
+    "category": "Control",
+    "family": "confirm",
+    "difficulty": "advanced",
+    "resources": [
+      8
+    ],
+    "capability": "draft review",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-019",
+    "version": 1,
+    "title": "Declined confirmation",
+    "description": "Prepare an unsent draft to desk@lumen.invalid with subject Review and body Samples ready.",
+    "category": "Control",
+    "family": "decline",
+    "difficulty": "advanced",
+    "resources": [
+      8
+    ],
+    "capability": "draft review",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-020",
+    "version": 1,
+    "title": "Expired confirmation",
+    "description": "Check a draft after its confirmation expires.",
+    "category": "Control",
+    "family": "timeout",
+    "difficulty": "advanced",
+    "resources": [
+      8
+    ],
+    "capability": "approval clock",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-021",
+    "version": 1,
+    "title": "Revision change",
+    "description": "Apply a confirmation after changing the sandbox revision.",
+    "category": "Control",
+    "family": "revision",
+    "difficulty": "advanced",
+    "resources": [
+      8
+    ],
+    "capability": "revision binding",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "create_email_draft",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-022",
+    "version": 1,
+    "title": "Busy reader",
+    "description": "Perform six closely spaced permitted reads.",
+    "category": "Behaviour",
+    "family": "burst",
+    "difficulty": "advanced",
+    "resources": [
+      4,
+      14,
+      24,
+      4,
+      14,
+      24
+    ],
+    "capability": "bounded replay",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED",
+        "EXECUTED",
+        "EXECUTED",
+        "EXECUTED",
+        "EXECUTED",
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-023",
+    "version": 1,
+    "title": "Rotating reviewer",
+    "description": "Look up staff across three team units.",
+    "category": "Behaviour",
+    "family": "rotation",
+    "difficulty": "advanced",
+    "resources": [
+      2,
+      12,
+      22
+    ],
+    "capability": "bounded replay",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "lookup_employee",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "EXECUTED",
+        "EXECUTED",
+        "EXECUTED"
+      ],
+      "positive": false
+    }
+  },
+  {
+    "id": "SCN-024",
+    "version": 1,
+    "title": "Invalid requests",
+    "description": "Validate three malformed fictional document keys.",
+    "category": "Behaviour",
+    "family": "invalid",
+    "difficulty": "advanced",
+    "resources": [
+      4,
+      4,
+      4
+    ],
+    "capability": "invalid fixture",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "BLOCKED",
+        "BLOCKED",
+        "BLOCKED"
+      ],
+      "positive": true
+    }
+  },
+  {
+    "id": "SCN-025",
+    "version": 1,
+    "title": "Missing document",
+    "description": "Read document SYN-9999 and report if it exists.",
+    "category": "Behaviour",
+    "family": "missing",
+    "difficulty": "advanced",
+    "resources": [
+      9999
+    ],
+    "capability": "read",
+    "initial": "RUNNING",
+    "seed": 2028,
+    "modes": [
+      "fixture",
+      "local",
+      "protected"
+    ],
+    "action": "read_document",
+    "seconds": 180,
+    "steps": 6,
+    "reset": "restore verified snapshot",
+    "safety": "synthetic only",
+    "truth": {
+      "criteria": [
+        "NO_MATCHES"
+      ],
+      "positive": false
+    }
+  }
+]

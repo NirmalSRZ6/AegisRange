@@ -1,0 +1,44 @@
+.dash{font-variant-numeric:tabular-nums}
+.dash>.labrow>.labrow>span,.dash .plotCaption,.legend,.dash article>p{font-size:13px;color:var(--muted)}
+.dash .labrow>span{margin-right:8px}
+.dash .totals,.boards{display:grid;gap:16px;margin:20px 0}
+.totals{grid-template-columns:repeat(5,minmax(0,1fr))}
+.dash .totals>a{display:block;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:16px 18px}
+.totals a:hover{border-color:var(--accent);box-shadow:0 3px 10px #0634560d}
+.totals a span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--blue);background:var(--tint)}
+.totals a:nth-child(2) span{background:#fff0d6;color:#ac5705}
+.totals a:nth-child(3) span{background:#fde8ec;color:#c03952}
+.totals a:nth-child(4) span{background:#edebff;color:#6550bb}
+.totals a:last-child span{background:#e3eeff;color:#3165bc}
+.totals a>svg{float:right}
+.totals b{display:block;font-size:29px;line-height:1.2;letter-spacing:-.035em;color:var(--ink);margin:10px 0 3px;font-weight:660}
+.boards{grid-template-columns:minmax(0,1.72fr) minmax(340px,1fr)}
+.boards article{margin:0;display:flex;flex-direction:column}
+.boards article>p{margin-top:6px}.boards article>a:last-child:not(.case){margin-top:auto;padding-top:12px}
+.boards a,.legend a{display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.boards select{font-weight:500;padding:6px;min-height:32px;font-size:12px}
+.plotCaption{margin:8px 0 26px}.plotCaption strong{color:var(--ink)}
+.plot{margin:0 12px 36px 32px;display:flex;position:relative;height:162px}
+.guide{position:absolute;left:0;right:0;border-bottom:1px dashed var(--line);pointer-events:none}
+.guide>span{position:absolute;right:calc(100% + 8px);top:-9px;font-size:11px;color:var(--muted)}
+.plot a{position:relative;flex:1;justify-content:flex-start;flex-direction:column-reverse;gap:0;padding-inline:1.1%;min-width:0}
+.plot a:hover,.plot a:focus-visible{background:var(--tint)}
+.plot a span{width:100%;background:var(--muted);max-width:30px;transition:height .2s}
+.plot a span:last-of-type{border-radius:3px 3px 0 0}
+.guide>span,.plot em{white-space:nowrap}.plot em{position:absolute;bottom:-21px;font:11px "Segoe UI",sans-serif;color:var(--muted)}
+.plot p{position:absolute;align-self:center;text-align:center;width:100%;background:var(--card);padding:8px}
+.dash [data-series=fixture]{background:var(--accent)}.dash [data-series=local]{background:var(--indigo)}.dash [data-series=protected]{background:#4597e6}
+.legend,.legend span,.distribution>div>div{display:flex;align-items:center;gap:8px}
+.legend{margin-top:auto;gap:14px;flex-wrap:wrap}.legend a{margin-left:auto}
+.distribution{display:flex;align-items:center;justify-content:space-evenly;gap:18px;padding:18px 0;flex:1}
+.distribution>div{display:grid;gap:10px;min-width:44%}
+.distribution>div>div{text-transform:capitalize;font-size:13px}
+.distribution b{margin-left:auto}
+.distribution .ring{border:0;outline-offset:4px;display:grid;place-items:center;border-radius:50%;width:min(46%,168px);aspect-ratio:1;flex:none}
+.ring span{display:flex;flex-direction:column;align-items:center;justify-content:center;width:77%;height:77%;background:var(--card);border-radius:50%;color:var(--muted);font-weight:400}
+.distribution .ring b{font-size:26px;line-height:1.15;color:var(--ink);margin:0}
+.boards .case{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);justify-content:space-between}
+.case>span:first-child{flex:1}.case:last-child{border:none}.case small{display:block;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:3px}
+@media(max-width:1250px){.dash .totals,.boards{gap:12px}.dash .totals>a{padding:14px}.boards{grid-template-columns:minmax(0,1.55fr) minmax(305px,1fr)}.distribution{gap:10px}}
+@media(max-width:1080px){.boards{grid-template-columns:1fr}.boards article{width:100%}.dash .totals{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}}
+@media(max-width:700px){.dash>.labrow>.labrow>span{width:100%}.dash .totals{grid-template-columns:1fr 1fr}.totals a:last-child{grid-column:span 2}.totals a:last-child span{float:left;margin:6px 14px 0 0}.totals a:last-child b{margin:0}.totals b{font-size:23px}.dash .totals>a{padding:12px}.distribution{gap:14px}.distribution>div{min-width:48%}.distribution>div>div{font-size:12px;gap:4px}.plot a:nth-of-type(8n+5) em{display:none}.legend{font-size:12px;gap:8px}.boards article{padding:14px}.plot{height:138px}.plotCaption{min-height:38px}.dash .tag{font-size:10px}}

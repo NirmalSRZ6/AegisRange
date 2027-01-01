@@ -1,0 +1,9 @@
+*
+!package*.json
+!tsconfig.json
+!vite.config.ts
+!vite.demo.ts
+!nginx.conf
+!index.html
+!src/
+**/.env*

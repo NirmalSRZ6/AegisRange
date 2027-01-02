@@ -73,3 +73,7 @@ The [public source](https://github.com/NirmalSRZ6/AegisRange), [recorded viewer]
 ## Phase 14 maintenance · Text PDF exports
 
 Removed ReportLab and Pillow from main. Refreshed all three Python manifests and added PDF content, pagination and dependency checks. Existing installations need the [upgrade procedure](CLEAN_INSTALLATION.md#upgrading-an-existing-checkout). See [dependency evidence](SECURITY_REVIEW.md) and the [current GitHub checks](https://github.com/NirmalSRZ6/AegisRange/actions).
+
+## Phase 14.1 · Shared dashboard
+
+[Implementation and verification](PHASE14_1.md) · The static build now shares all 19 navigation entries. The original viewer remains a local regression fixture. Research data, services and release history stay separate. See [the demo guide](PUBLIC_DEMO.md) for build and browser checks.

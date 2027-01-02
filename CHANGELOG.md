@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased · Phase 14.1
+
+- Reused the complete application shell, page routes, charts and controls for the static demo.
+- Added bounded simulation and investigation changes, recorded AI and security replay, SHA-256 checks, six sample downloads and a [browser verification guide](docs/development/PUBLIC_DEMO.md).
+- Preserved the local backend, historical viewer, dependency locks, research measurements and prerelease.
+
 ## Unreleased · PDF security maintenance
 
 - Removed the Pillow dependency affected by CVE-2026-137940 and its only consumer, ReportLab. Benchmark, forensic and investigator exports use pydyf 0.13.0 with built-in fonts.

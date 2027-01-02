@@ -2,7 +2,7 @@
 
 ## Version 0.13.0
 
-The [security review](docs/development/SECURITY_REVIEW.md) describes the one-operator trust boundary. Never expose the research API, Vite, databases or model services publicly. For a recorded walkthrough use the [standalone viewer](docs/development/PUBLIC_DEMO.md). Only the viewer has a read-only route allowlist. Report suspected exposure privately to the maintainer without attaching endpoint logs, local paths or credentials.
+The [security review](docs/development/SECURITY_REVIEW.md) describes the one-operator trust boundary. Never expose the research API, Vite, databases or model services publicly. The [public dashboard](docs/development/PUBLIC_DEMO.md) serves only static assets and reviewed synthetic projections. Keep the provider boundary, CSP, asset checks and the historical viewer’s read-only allowlist intact. Report suspected exposure privately to the maintainer without attaching endpoint logs, local paths or credentials.
 
 Windows metadata collection is locked by default. No authorization for real records is implied by access to this repository. [Session and retention controls](docs/development/ENDPOINT.md) require an explicit operator, restricted startup mode and selected channels. The separate local database contains sensitive metadata if used. Restrict workstation access. SQLite retention and logical clearing do not ensure physical erasure. Never share the project data directory, ignored files or session codes. A same-account process is outside the protection model.
 

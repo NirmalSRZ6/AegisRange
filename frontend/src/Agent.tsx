@@ -1,7 +1,9 @@
+import {demo} from './provider'
 import {useEffect,useState} from 'react'
 import {Bot,Play,RefreshCw,Square} from 'lucide-react'
 import {Link} from 'react-router-dom'
-import {message,type Environment} from './labApi'
+import {api} from './research'
+import {message,type Item,type Environment} from './labApi'
 import {agent,environments,states,type Model,type Detail,type Run,type Step} from './agentApi'
 import {protection,type Config} from './protectionApi'
 import './agent.css'
@@ -33,7 +35,12 @@ function Approval({run,step,now,busy,act}:{run:Detail;step:Step;now:number;busy:
   </section>
 }
 
-function Execution({run,busy,act}:{run:Detail;busy:boolean;act:Action}){
+function RecordDetail({id}:{id:string}){
+ const [item,set]=useState<Item>(),[error,fail]=useState('')
+ return <details onToggle={e=>{if(e.currentTarget.open&&!item)api<Item>('resource/'+id).then(set).catch(()=>fail('Only the reference was preserved.'))}}><summary>Evidence details</summary>
+ {item?<><p>{item.content}</p><small>{item.kind} · {item.classification} · {item.permission}</small></>:error||'Reading reference…'}</details>
+}
+function Execution({run,busy,act}:{run:Detail;busy:boolean;act?:Action}){
   const [now,tick]=useState(Date.now)
   useEffect(()=>{
     if(run.ended_at)return
@@ -43,22 +50,22 @@ function Execution({run,busy,act}:{run:Detail;busy:boolean;act:Action}){
   const current=run.steps.at(-1)
   const pending=run.steps.find(s=>s.event==='APPROVAL_REQUIRED')
   const references=run.steps.flatMap(s=>s.evidence.map(r=>
-    <div className="entry" key={s.id+r.id}><b>{r.key}</b> · {r.title}<code>#{s.position} · {s.tool}</code></div>))
+    <div className="entry" key={s.id+r.id}><b>{r.key}</b> · {r.title}<code>#{s.position} · {s.tool}</code>{demo&&<RecordDetail id={r.id}/>}</div>))
   return <article aria-label="Execution">
     <div className="labrow between"><h3>Execution</h3><span role="status" className="tag">{run.status}</span></div>
     <p>{run.task}</p><p>{run.environment_name} · v{run.version} · {run.model} · {new Date(run.created_at).toLocaleString()}</p>
     <div className="labrow progress"><b>{duration(run,now)}</b> · {run.steps.length} events · {run.steps.filter(s=>s.tool).length} tool requests
-      {!run.ended_at&&<button disabled={busy} onClick={()=>act('runs/'+run.id+'/cancel')}><Square/>Cancel</button>}</div>
+      {!demo&&act&&!run.ended_at&&<button disabled={busy} onClick={()=>act('runs/'+run.id+'/cancel')}><Square/>Cancel</button>}</div>
     <p>Protection · {run.settings?.protection?run.settings.protection.name+' v'+run.settings.protection.version:'Legacy baseline'}</p>
     <div className="decisionList">{run.decisions?.map(d=><div className="policy" key={d.id}>
       <span className="tag" data-verdict={d.decision}>{d.decision}</span> <b>{d.tool}</b> · {d.outcome}
       <p>{d.source} · {d.classification} · {d.reason}</p>
     </div>)}
     </div>{run.error&&<p role="alert">{run.error}</p>}
-    {pending&&<Approval {...{run,step:pending,busy,now,act}}/>}
+    {!demo&&act&&pending&&<Approval {...{run,step:pending,busy,now,act}}/>}
     {run.steps.some(s=>s.event==='EMPTY_RESULT')&&<p className="notice">No matching synthetic records found.</p>}
     {run.answer&&<><h4>Model response</h4><div className="answer">{run.answer}</div><p>Check claims against the retrieved records.</p></>}
-    {references.length>0&&<><h4>Retrieved evidence</h4>{references}</>}
+    {references.length>0&&<><h4>Retrieved evidence</h4>{demo&&<Link to="/lab">Inspect synthetic resources →</Link>}{references}</>}
     <h4>Execution steps</h4><Link to={'/soc/events/'+run.id}>Open recorded timeline →</Link>
     {!run.ended_at&&current&&<p className="notice">Current step #{current.position} · {current.event}</p>}
     <ol className="timeline">{run.steps.map(s=><li key={s.id}><span>#{s.position}</span> {s.event} {s.tool&&<b>{s.tool}</b>} {s.duration_ms!=null&&<span>{s.duration_ms} ms</span>}
@@ -96,7 +103,37 @@ function History({envs,select,revision,locked}:{envs:Environment[];select:(key:s
   </article>
 }
 
-export default function Agent(){
+function Recorded(){
+ const [runs,list]=useState<Detail[]>([]),[envs,set]=useState<Environment[]>([]),[id,select]=useState(''),[at,seek]=useState(1),[playing,play]=useState(false),[error,fail]=useState('')
+ const r=runs.find(x=>x.id===id)??runs.find(x=>x.answer)
+ const end=r?.steps.length??0
+ useEffect(()=>{
+  const c=new AbortController()
+  Promise.all([agent<Detail[]>('library'),environments(c.signal)]).then(([items,available])=>{list(items);set(available)}).catch(()=>fail('Could not load recordings.'))
+  return ()=>c.abort()
+ },[])
+ useEffect(()=>{
+  if(!playing||at>=end)return
+  const timer=setTimeout(()=>seek(at+1),700)
+  return ()=>clearTimeout(timer)
+ },[at,end,playing])
+ function jump(i:number){play(false);seek(i)}
+ function pick(key:string){select(key);jump(1)}
+ const steps=r?.steps.slice(0,at)??[]
+ return <div className="lab agent"><h1>Agent Workspace</h1><article className="labrow between model"><Bot/><b>{r?.model}</b><span className="tag">Recorded AI session</span></article>
+ {error&&<p role="alert">{error}</p>}
+ {r&&<div className="agentGrid"><div><article><h3>Recorded task</h3>
+ <label>Session<select value={r.id} onChange={e=>pick(e.target.value)}>{runs.map((x,i)=><option key={x.id} value={x.id}>{i+1} · {x.status} · {x.task}</option>)}</select></label>
+ <p>Step {at} of {end} · {steps.at(-1)?.event}</p>
+ <div className="labrow"><button disabled={at<=1} onClick={()=>jump(at-1)}>Previous step</button>
+ <button className="primary" onClick={()=>{if(at>=end){seek(1);play(true)}else play(!playing)}}>{at>=end?'Replay':playing?'Pause':'Play'}</button>
+ <button disabled={at>=end} onClick={()=>jump(at+1)}>Next step</button><button onClick={()=>jump(end)}>Show outcome</button><button onClick={()=>jump(1)}>Reset</button></div>
+ <p>Requests and decisions are historical. New prompts require <a href="https://github.com/NirmalSRZ6/AegisRange#readme" rel="noreferrer">local installation</a>.</p></article>
+ <History envs={envs.filter(e=>runs.some(x=>x.environment_id===e.id))} select={pick} revision="" locked={false}/></div>
+ <Execution busy={false} run={{...r,steps,decisions:r.decisions?.filter(d=>steps.some(s=>s.id===d.step_id)||at===end),answer:at===end?r.answer:null,error:at===end?r.error:null}}/></div>}</div>
+}
+export default demo?Recorded:Agent
+function Agent(){
   const [configs,setConfigs]=useState<Config[]>([])
   const [profile,setProfile]=useState('baseline')
   const [model,update]=useState<Model>()

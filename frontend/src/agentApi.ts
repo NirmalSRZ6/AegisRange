@@ -1,3 +1,4 @@
+import {base} from './provider'
 import {localFetch} from './pending'
 import type {Decision,Config} from './protectionApi'
 import {request,type Environment,type Page} from './labApi'
@@ -9,7 +10,7 @@ export type Step={id:string;position:number;event:string;tool:string|null;argume
 export type Detail=Run & {steps:Step[];settings?:{protection?:Config};decisions?:Decision[]}
 
 export async function agent<T>(path:string,options:RequestInit={}):Promise<T>{
-  const result=await localFetch(import.meta.env.VITE_API+'/api/v1/agent/'+path,{signal:AbortSignal.timeout(15000),...options})
+  const result=await localFetch(base+'agent/'+path,{signal:AbortSignal.timeout(15000),...options})
   const json=await result.json()
   if(!result.ok)throw Error(json.error||'Agent request failed')
   return json

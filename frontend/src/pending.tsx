@@ -1,3 +1,4 @@
+import {transport,demo} from './provider'
 import {useSyncExternalStore} from 'react'
 
 const listeners = new Set<() => void>()
@@ -20,7 +21,7 @@ function subscribe(notify: () => void) {
 export async function localFetch(url: string, options: RequestInit) {
   if (++count === 1) timer = window.setTimeout(() => publish(true), 250)
   try {
-    return await fetch(url, options)
+    return await transport(url, options)
   } finally {
     if (--count === 0) {
       window.clearTimeout(timer)
@@ -31,5 +32,5 @@ export async function localFetch(url: string, options: RequestInit) {
 
 export function Pending() {
   const visible = useSyncExternalStore(subscribe, () => waiting)
-  return visible ? <div role="status" className="requestStatus">Waiting for the local service…</div> : null
+  return visible ? <div role="status" className="requestStatus">{demo?'Loading study…':'Waiting for the local service…'}</div> : null
 }

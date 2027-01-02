@@ -9,7 +9,9 @@ A local research lab for tracing an AI agent’s decisions, comparing defences a
 [![Live Demo](docs/assets/demo.svg)](https://aegisrange.onrender.com/)
 [![MIT](docs/assets/license.svg)](LICENSE)
 
-[**Live demo**](https://aegisrange.onrender.com/) · [Viewer guide](docs/development/PUBLIC_DEMO.md) · [Documentation](docs/README.md) · [Research results](docs/development/RESEARCH_RESULTS.md) · [Gallery](docs/screenshots/README.md) · [Install](#windows-quick-start)
+[**Live demo**](https://aegisrange.onrender.com/) · [Demo guide](docs/development/PUBLIC_DEMO.md) · [Documentation](docs/README.md) · [Research results](docs/development/RESEARCH_RESULTS.md) · [Gallery](docs/screenshots/README.md) · [Install](#windows-quick-start)
+
+The [interactive dashboard](https://aegisrange.onrender.com/) uses the same React workspace and themes as the local application. Explore 25 scenarios, trace 32 recorded experiments through 601 synthetic security events, or [verify published evidence](https://aegisrange.onrender.com/#/forensics). Temporary lab changes and notes disappear on reload. AI and policy outcomes are recordings.
 
 ![Local security overview with activity from a synthetic study](docs/screenshots/overview.png)
 
@@ -35,6 +37,7 @@ I built AegisRange to examine these outcomes independently. Each simulated task 
 ```mermaid
 flowchart LR
   UI[React workspace] --> API[Local FastAPI]
+  UI --> Static[Public build with verified static study files]
   API --> Lab[Simulation and tool gateway]
   Lab <--> Model[Local Ollama]
   Lab --> Policy[Optional AgentShield preview]
@@ -85,14 +88,14 @@ Both investigator studies used local `qwen3-vl:4b-instruct`. The scoring criteri
 
 ## Choose how to run it
 
-| | Recorded viewer | Local research app |
+| | Interactive static demo | Local research app |
 |---|---|---|
-| Explore | Five recorded cases, event filters, replay and detector comparisons | New simulations, SOC investigations and benchmarks |
-| Evidence | Verify and download a fixed synthetic JSON extract | Capture and verify collections, export reports |
+| Explore | Temporary simulations, recorded runs, SOC replay and detector comparisons | New simulations, SOC investigations and benchmarks |
+| Evidence | Verify 15 projected collections and download sample reports | Capture and verify collections, export reports |
 | AI | Recorded examples | Optional local inference and bounded review |
 | Storage | Browser memory and static assets | Private SQLite, local models and study files |
 
-**Research preview 0.13.0.** The local app assumes a trusted operator, uses loopback and has no login or operating-system sandbox. Keep real Windows collection disabled. Use fictional inputs only. The original v0.13.0 tag includes a vulnerable Pillow dependency. Use the current main branch and follow [the upgrade steps](docs/development/CLEAN_INSTALLATION.md#upgrading-an-existing-checkout) for an existing environment. The static viewer contains no Python runtime.
+**Research preview 0.13.0.** The local app assumes a trusted operator, uses loopback and has no login or operating-system sandbox. Keep real Windows collection disabled. Use fictional inputs only. The original v0.13.0 tag includes a vulnerable Pillow dependency. Use the current main branch and follow [the upgrade steps](docs/development/CLEAN_INSTALLATION.md#upgrading-an-existing-checkout) for an existing environment. The static dashboard contains no Python runtime.
 
 ## Windows quick start
 
@@ -107,7 +110,7 @@ Set-Location AegisRange
 
 Open [the lab](http://127.0.0.1:5173/). The launcher migrates a fresh database. No configuration file is required. An empty overview is expected. Choose **Scenario Library** and run a fixture. Stop from another terminal in the same project root with `.\scripts\stop-dev.ps1`.
 
-For the [recorded viewer](http://127.0.0.1:8173/) use `.\scripts\start-demo.ps1` after setup. Stop it with the same shutdown command.
+For the historical [recorded viewer](http://127.0.0.1:8173/) use `.\scripts\start-demo.ps1` after setup. Stop it with the same shutdown command.
 
 ### Optional integrations
 
@@ -140,8 +143,8 @@ The updated suite covers 174 Python and 46 frontend tests, including report pagi
 | Location | Purpose |
 |---|---|
 | [backend](backend/pyproject.toml) | Python, FastAPI, SQLAlchemy, Alembic and scikit-learn |
-| [frontend](frontend/package.json) | TypeScript, React, Vite and the separate viewer build |
-| [demo](demo/viewer.py) | Restricted local viewer and reviewed recordings |
+| [frontend](frontend/package.json) | Shared TypeScript and React dashboard with two build targets |
+| [demo](demo/viewer.py) | Reviewed dashboard data and historical local viewer |
 | [scripts](scripts/setup.ps1) | Installation, startup, shutdown and distribution checks |
 | [docs](docs/README.md) | Design, security, research protocols and historical verification |
 

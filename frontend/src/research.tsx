@@ -1,6 +1,7 @@
+import {base} from './provider'
 import {localFetch} from './pending'
 import './research.css'
-export const root=import.meta.env.VITE_API+'/api/v1/'
+export const root=base+''
 export async function api<T>(path:string,body?:object|null):Promise<T>{
  const r=await localFetch(root+path,{signal:AbortSignal.timeout(30000),...(body===undefined?{}:{method:'POST',headers:{'X-Aegis-Agent':'1','Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})}).catch(()=>{throw Error('Backend disconnected. Check the local service.')})
  const value=await r.json()

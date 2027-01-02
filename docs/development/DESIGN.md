@@ -20,3 +20,7 @@ App composes the grouped rail, header, native search dialog, preferences and rou
 History separates scenario, time, seed, short ID and status. Search applies to the visible page. Event search is server-side and the table has a separate page filter. On small screens the table keeps a focusable horizontal scroll region. The investigator distinguishes the source of facts from model output. The recorded viewer adds system theme support and opt-in replay with pause and frame controls.
 
 Slow API calls display shared pending status after 250 ms until the last pending response or failure. Scope Tailwind discovery to the source directory for reproducible clean builds.
+
+## Public dashboard
+
+The [Phase 14.1 build](PHASE14_1.md) uses the same shell, icons, layout, charts, tables, responsive rules and themes. A compact status control opens scope and reset. Public routes use hash navigation and the static provider. Local research routes retain their original service connections. Only appearance preferences persist between public visits.

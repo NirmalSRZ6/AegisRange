@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build:static": "npm run build:demo && node package-demo.mjs",
+    "build:static": "vite build --config vite.dashboard.ts && node package-demo.mjs",
     "build:demo": "vite build --config vite.demo.ts",
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src tests",

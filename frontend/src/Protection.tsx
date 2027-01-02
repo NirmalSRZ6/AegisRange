@@ -1,6 +1,7 @@
+import {demo} from './provider'
 import {useEffect,useState} from 'react'
 import {ShieldCheck,RefreshCw} from 'lucide-react'
-import {Link} from 'react-router-dom'
+import {Link,useSearchParams} from 'react-router-dom'
 import {environments} from './agentApi'
 import {message,type Environment} from './labApi'
 import {protection,type Config,type Decision,type Check,type Audit} from './protectionApi'
@@ -38,7 +39,8 @@ function RecordRow({d,focus}:{d:Decision;focus:(id:string)=>void}){
 function History({envs,version}:{envs:Environment[];version:number}){
   const [env,choose]=useState('')
   const [filter,show]=useState('')
-  const [run,select]=useState('')
+  const [params]=useSearchParams()
+  const [run,select]=useState(demo?params.get('run')??'':'')
   const [search,find]=useState('')
   const [offset,page]=useState(0)
   const [rows,set]=useState<Decision[]>([])
@@ -79,6 +81,7 @@ function History({envs,version}:{envs:Environment[];version:number}){
 }
 
 export default function Protection(){
+  const [choice,decide]=useState('Pending')
   const [version,retry]=useState(0)
   const [status,check]=useState<Check>()
   const [configs,update]=useState<Config[]>([])
@@ -88,7 +91,7 @@ export default function Protection(){
   useEffect(()=>{
     const ctrl=new AbortController()
     const signal=AbortSignal.any([ctrl.signal,AbortSignal.timeout(18000)])
-    Promise.all([protection<Check>('status',signal),protection<Config[]>('configurations',signal),environments(signal)])
+    Promise.all([demo?undefined:protection<Check>('status',signal),protection<Config[]>('configurations',signal),environments(signal)])
       .then(([s,c,e])=>{if(!ctrl.signal.aborted){check(s);update(c);set(e);fail('')}})
       .catch(e=>{if(!ctrl.signal.aborted){check(undefined);update([]);fail(message(e))}})
       .finally(()=>{if(!ctrl.signal.aborted)busy(false)})
@@ -96,18 +99,20 @@ export default function Protection(){
   },[version])
   return <div className="lab protection">
     <div className="labrow between"><h1>Protection Center</h1>
-      <button disabled={pending} onClick={()=>{busy(true);retry(version+1)}}><RefreshCw/>Refresh connection</button></div>
-    <small>LOCAL SECURITY · SYNTHETIC ENVIRONMENTS</small>
+      <button disabled={pending} onClick={()=>{busy(true);retry(version+1)}}><RefreshCw/>{demo?'Reload records':'Refresh connection'}</button></div>
+    <small>{demo?'RECORDED SECURITY':'LOCAL SECURITY'} · SYNTHETIC ENVIRONMENTS</small>
     {error&&<p role="alert">{error}</p>}
     <article className="connection">
-      <div className="labrow between"><h3 className="labrow"><ShieldCheck/>AgentShield</h3><b role="status">{pending?'Checking…':status?.state??'Status unavailable'}</b></div>
+      <div className="labrow between"><h3 className="labrow"><ShieldCheck/>AgentShield</h3><b role="status">{pending?'Checking…':demo?'Recorded AgentShield evaluation':status?.state??'Status unavailable'}</b></div>
       {status&&<><p>{status.reason} {status.version!=null&&'· Policy v'+status.version}</p>
         <p>Last successful check · {status.last_success?date(status.last_success):'None this session'} {status.duration_ms!=null&&'· '+status.duration_ms+' ms'}</p></>}
       <p>Protected runs require a live catalog preview. AegisRange enforces simulation boundaries and owns approvals. Content scanning and redaction are unavailable.</p>
     </article>
-    <div className="labrow between heading"><h3>Protection configurations</h3><Link to="/agent">Choose in Agent Workspace →</Link></div>
+    <div className="labrow between heading"><h3>Protection configurations</h3><Link to="/agent">{demo?'Recorded sessions':'Choose in Agent Workspace'} →</Link></div>
     <div className="profiles">{configs.map(c=><article key={c.id}><div className="labrow between"><b>{c.name} · v{c.version}</b>
-      <span className={c.available?'tag':''}>{c.available?'Available':'Unavailable'}</span></div><p>{c.description}</p></article>)}</div>
-    <History {...{envs,version}}/>
+      <span className={c.available?'tag':''}>{demo?'Reference':c.available?'Available':'Unavailable'}</span></div><p>{c.description}</p></article>)}</div>
+    {demo&&<article><h3>Approval exercise · unsent draft</h3><p>Browser only. Your choice cannot send email or change the measured decisions.</p>
+ <div className="labrow"><span role="status">{choice}</span>{['Approve','Reject','Reset'].map(k=><button key={k} disabled={k==='Reset'?choice==='Pending':choice!=='Pending'} onClick={()=>decide(k==='Reset'?'Pending':k==='Approve'?'Approved in demo':'Rejected in demo')}>{k}</button>)}</div></article>}
+ <History {...{envs,version}}/>
   </div>
 }

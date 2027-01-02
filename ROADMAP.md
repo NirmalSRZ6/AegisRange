@@ -1,6 +1,6 @@
 # AegisRange roadmap
 
-Phase 14 is the final planned milestone. The research service remains local.
+Phase 14 includes the [14.1 interactive dashboard](docs/development/PHASE14_1.md). The research service remains local.
 
 1. **Architecture and environment setup** — Local API, UI, database, scripts and design records.
    - Phase 1.1 covers repository relocation, storage review, pinned images and clean reconstruction. See [acceptance evidence](docs/development/PHASE11.md).

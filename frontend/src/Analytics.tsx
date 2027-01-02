@@ -1,3 +1,4 @@
+import {demo} from './provider'
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {Bars} from './Kit'
@@ -55,7 +56,7 @@ function Performance({study:s}:{study:Evaluation}){
  <svg viewBox="0 0 320 180" role="img" aria-label="Precision by recall from zero to one"><path d="M24 10V156H304" stroke="currentColor" fill="none"/><polyline fill="none" stroke="var(--blue)" strokeWidth="2" points={r.curve.map(p=>(24+p.recall*280)+','+(156-p.precision*146)).join(' ')}/>{r.curve.map(p=><circle key={p.threshold} fill="var(--blue)" r="2" cx={24+p.recall*280} cy={156-p.precision*146}><title>{pct(p.precision)} precision · {pct(p.recall)} recall</title></circle>)}<g fill="currentColor" fontSize="11"><text x="5" y="14">1</text><text x="8" y="168">0</text><text x="300" y="171">1</text></g></svg></div>
  <div><h3>Error analysis</h3>{Object.entries(r.results).map(([k,v])=><details key={k}><summary>{names[k]} · {v.fp+v.fn} errors</summary>
  {v.examples.map(e=><p key={e.run}>{e.error} · {e.family} · run {e.run}</p>)}{Object.entries(v.families).map(([f,a])=><p key={f}>{f} · n={a.n} · F1 {pct(a.f1)}</p>)}</details>)}</div></div>
- <div className="labrow"><button onClick={()=>download(s,'evaluation')}>Export JSON</button><a href={root+'ml/evaluations/'+s.id+'/csv'}>Export CSV</a></div></article>
+ <div className="labrow"><button onClick={()=>download(s,'evaluation')}>Export JSON</button>{demo?<Link to="/reports">Sample reports</Link>:<a href={root+'ml/evaluations/'+s.id+'/csv'}>Export CSV</a>}</div></article>
 }
 
 export default function Analytics(){
@@ -86,12 +87,12 @@ export default function Analytics(){
  return <section className="lab research"><h1>ML Analytics</h1>
  <div className="labrow tabs">{['Models','Evaluations','Investigate','Rules'].map(k=><button key={k} aria-pressed={tab===k} onClick={()=>{select(k);chooseModel('');chooseStudy('');move(0);fail('');update(x=>x+1)}}>{k}</button>)}</div>
  {error&&<p role="alert">{error}</p>}{pending&&<p role="status">Processing {pending.split('/').at(-1)}…</p>}
- {tab==='Models'&&<><article>{active?<ModelInfo model={active}/>:ready&&<p>No active model. Train, evaluate and activate a frozen version to score new operations.</p>}
+ {tab==='Models'&&<><article>{demo?<><p>Frozen Isolation Forest · Recorded synthetic study. Training and activation require local installation.</p><button className="primary" onClick={()=>{move(0);select('Evaluations')}}>Explore measured performance</button></>:<>{active?<ModelInfo model={active}/>:ready&&<p>No active model. Train, evaluate and activate a frozen version to score new operations.</p>}
  <form onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);void act('ml/training',{seed:Number(f.get('seed')),trees:Number(f.get('trees'))})}}>
  <label>Dataset seed<input type="number" name="seed" defaultValue={2028} required min="0" max="2147483647"/></label>
  <label>Tree limit<input type="number" name="trees" defaultValue={48} step={2} required min="16" max="96"/></label>
- <button className="primary" disabled={!!pending||models.some(m=>!finished(m))}>Train model</button></form><p>CPU only · Tests half the tree limit and the full limit on validation windows. Advisory scores only.</p></article>
- <div className="labrow between"><h3>Model history</h3><label>Model version<select aria-label="Model version" value={modelKey} onChange={e=>chooseModel(e.target.value)}><option value="">All on page</option>{models.map(m=><option value={m.id} key={m.id}>{m.id}</option>)}</select></label></div>{models.filter(m=>!modelKey||modelKey===m.id).map(m=><article key={m.id}><ModelInfo model={m}/><div className="labrow">{!finished(m)?<button disabled={!!pending} onClick={()=>act('ml/training/'+m.id+'/cancel')}>Cancel training</button>:m.status==='FROZEN'&&<>
+ <button className="primary" disabled={!!pending||models.some(m=>!finished(m))}>Train model</button></form><p>CPU only · Tests half the tree limit and the full limit on validation windows. Advisory scores only.</p></>}</article>
+ <div className="labrow between"><h3>Model history</h3><label>Model version<select aria-label="Model version" value={modelKey} onChange={e=>chooseModel(e.target.value)}><option value="">All on page</option>{models.map(m=><option value={m.id} key={m.id}>{m.id}</option>)}</select></label></div>{models.filter(m=>!modelKey||modelKey===m.id).map(m=><article key={m.id}><ModelInfo model={m}/><div className="labrow">{demo?<button onClick={()=>{move(0);select('Evaluations')}}>Recorded evaluations</button>:!finished(m)?<button disabled={!!pending} onClick={()=>act('ml/training/'+m.id+'/cancel')}>Cancel training</button>:m.status==='FROZEN'&&<>
  <button disabled={!!pending} onClick={()=>act('ml/models/'+m.id+'/evaluate')}>Evaluate frozen model</button>
  <button disabled={!!pending||m.active} onClick={()=>act('ml/models/'+m.id+'/activate')}>Activate model</button></>}</div></article>)}</>}
  {tab==='Evaluations'&&(studies.length?<><label>Evaluation<select aria-label="Evaluation" value={studyKey} onChange={e=>chooseStudy(e.target.value)}><option value="">All on page</option>{studies.map(s=><option key={s.id} value={s.id}>{when(s.created)} · {s.model}</option>)}</select></label>{studies.filter(s=>!studyKey||s.id===studyKey).map(s=><Performance study={s} key={s.id}/>)}</>:<p>No evaluations on this page.</p>)}

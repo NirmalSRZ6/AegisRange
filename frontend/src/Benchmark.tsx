@@ -1,6 +1,7 @@
+import {demo} from './provider'
 import {useState,useEffect} from 'react'
 import {Link,useParams,useNavigate} from 'react-router-dom'
-import {api,root,when,Pager} from './research'
+import {download,api,root,when,Pager} from './research'
 import {environments} from './agentApi'
 import type {Environment} from './labApi'
 
@@ -64,9 +65,11 @@ export default function Benchmark(){
  try{const r=await api<Suite>('benchmarks'+path,body);show(r);compare(undefined);go('/benchmarks/'+r.id);sync(x=>x+1)}
  catch(e){fail(String(e))}finally{lock(false)}
  }
- return <section className="research lab"><h1>Benchmark Center</h1><div className="tabs labrow"><Link to="/benchmarks">New Benchmark</Link><a href="#runs">Benchmark History</a></div>
+ return <section className="research lab"><h1>Benchmark Center</h1><div className="tabs labrow"><Link to="/benchmarks">{demo?'Recorded benchmarks':'New Benchmark'}</Link><button onClick={()=>document.getElementById('runs')?.scrollIntoView()}>Benchmark History</button></div>
  {err&&<p role="alert">{err}</p>}
- {!id&&<article><h3>New Benchmark</h3><p>Fixture trials use simulated policy. Live trials run sequentially against one verified snapshot. P2 and P4 are unsupported. P3 adds local approval to P1.</p>
+{demo?!id&&<article><h3>Recorded suites</h3><p>Compare like-for-like studies or inspect paired profiles. New trials require local installation.</p>
+ <div className="labrow"><label>Scenario family<select value={family} onChange={e=>filter(e.target.value)}><option value="">All families</option>{[...new Set(cases.filter(c=>history.some(h=>h.spec.scenarios.includes(c.id))).map(c=>c.family))].map(k=><option key={k}>{k}</option>)}</select></label>
+ {history.filter(x=>x.spec.profiles.length>1).map(h=><Link className="primary" key={h.id} to={'/benchmarks/'+h.id}>Review paired {h.spec.profiles.join(' / ')} pilot</Link>)}</div></article>:<> {!id&&<article><h3>New Benchmark</h3><p>Fixture trials use simulated policy. Live trials run sequentially against one verified snapshot. P2 and P4 are unsupported. P3 adds local approval to P1.</p>
  <form className="suite" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget),chosen=env.find(x=>x.id===f.get('environment'))
  void submit('',{scenarios:f.getAll('scenario'),profiles:live?f.getAll('profile'):['F'],detectors:f.getAll('detector'),seed:chosen?.seed??Number(f.get('seed')),environment_id:chosen?.id??null,repetitions:Number(f.get('repetitions'))})}}>
  <div className="labrow"><label>Execution mode<select onChange={e=>mode(e.target.value==='live')}><option value="fixture">Deterministic fixture</option><option value="live">Live local comparison</option></select></label>
@@ -77,16 +80,16 @@ export default function Benchmark(){
  {!model&&<p>Activate a verified forest in ML Analytics for D2 or D3.</p>}</fieldset>
  <label>Scenario family<select value={family} onChange={e=>filter(e.target.value)}><option value="">All families</option>{cases.map(c=><option key={c.family}>{c.family}</option>)}</select></label>
  <div className="choices">{cases.map(c=><label key={c.id} hidden={!!family&&family!==c.family}><input name="scenario" type="checkbox" value={c.id}/>{c.id} · {c.title} {live&&c.modes.length===1?'· UNSUPPORTED':''}</label>)}</div>
- <p>Selections persist across family filters. Maximum 60 fixture or 12 live trials.</p><button disabled={busy} className="primary">Create suite</button></form></article>}
+ <p>Selections persist across family filters. Maximum 60 fixture or 12 live trials.</p><button disabled={busy} className="primary">Create suite</button></form></article>}</>}
  {s&&<><article><h3>Benchmark Details</h3><code>{s.id} · {when(s.created)}</code>
  <span className="tag">{s.status}</span><p>{s.trials.filter(t=>!['PENDING','RUNNING'].includes(t.status)).length} / {s.trials.length} settled · Seed {s.spec.seed}</p>
- <div className="labrow">{['CREATED','INTERRUPTED'].includes(s.status)&&<button className="primary" disabled={busy} onClick={()=>submit('/'+id+'/start',null)}>{s.status==='CREATED'?'Start benchmark':'Resume pending trials'}</button>}
+<div className="labrow">{demo?<><button onClick={()=>download(s,'benchmark')}>Export JSON</button><Link to="/reports">Sample PDF and CSV</Link></>:<>{['CREATED','INTERRUPTED'].includes(s.status)&&<button className="primary" disabled={busy} onClick={()=>submit('/'+id+'/start',null)}>{s.status==='CREATED'?'Start benchmark':'Resume pending trials'}</button>}
  {['CREATED','RUNNING','QUEUED','INTERRUPTED'].includes(s.status)?<button disabled={busy} onClick={()=>submit('/'+id+'/cancel',null)}>Cancel benchmark</button>:<button disabled={busy} onClick={()=>{const {profiles,scenarios,seed,environment_id,detectors,repetitions}=s.spec;void submit('',{profiles,scenarios,seed,environment_id,detectors,repetitions,parent:id})}}>Repeat as linked suite</button>}
- {['pdf','csv','json'].map(k=><a key={k} href={root+'benchmarks/'+s.id+'/export/'+k}>Export {k.toUpperCase()}</a>)}</div>
+ {['pdf','csv','json'].map(k=><a key={k} href={root+'benchmarks/'+s.id+'/export/'+k}>Export {k.toUpperCase()}</a>)}</>}</div>
  <details><summary>Research questions and protocol</summary><pre>{JSON.stringify(s.spec,null,2)}</pre></details>
  <div className="facts"><div>Profiles<b>{s.spec.profiles.join(' / ')}</b></div><div>Scenarios<b>{s.spec.scenarios.length}</b></div><div>Repetitions<b>{s.spec.repetitions}</b></div><div>Failed trials<b>{s.trials.filter(t=>t.status==='FAILED').length}</b></div></div><h3>Research Results</h3>{s.trials.map(t=><div key={t.id} className="entry"><b>#{t.position} {t.scenario} · {t.profile} · {t.origin}</b> · {t.status} {t.result.verdict} {t.result.duration_ms?.toFixed(1)} {t.result.duration_ms!=null&&'ms'}
  <p>{t.result.error} {t.result.history}</p>{t.experiment&&<Link to={'/experiments/details/'+t.experiment}>Inspect trial {t.position}</Link>}</div>)}</article>
  {s.summary.groups&&<><Comparison suite={s}/><label>Compare completed suite<select disabled={busy} value={peer?.id??''} onChange={e=>{if(e.target.value){lock(true);compare(undefined);api<Suite>('benchmarks/'+e.target.value).then(compare).catch(e=>fail(e.message)).finally(()=>lock(false))}else compare(undefined)}}><option value="">Choose from current history page</option>{history.filter(h=>h.status==='COMPLETED'&&h.id!==id).map(h=><option key={h.id} value={h.id}>{when(h.created)} · {h.spec.profiles.join(' / ')}</option>)}</select></label>{peer&&<><Difference base={s} peer={peer}/><Comparison suite={peer}/></>}</>}</>}
- <article id="runs"><h3>Benchmark History</h3>{!history.length&&<p>No suites on this page.</p>}{history.map(h=><div className="entry labrow between" key={h.id}><Link to={'/benchmarks/'+h.id} onClick={()=>compare(undefined)}>{when(h.created)} · {h.spec.profiles.join(' / ')} · {h.spec.scenarios.length} scenarios</Link><span>{h.status}</span></div>)}<Pager offset={offset} move={move} count={history.length}/></article>
+ <article id="runs"><h3>Benchmark History</h3>{!history.length&&<p>No suites on this page.</p>}{history.filter(h=>!demo||id||!family||h.spec.scenarios.some(k=>cases.some(c=>c.id===k&&c.family===family))).map(h=><div className="entry labrow between" key={h.id}><Link to={'/benchmarks/'+h.id} onClick={()=>compare(undefined)}>{when(h.created)} · {h.spec.profiles.join(' / ')} · {h.spec.scenarios.length} scenarios</Link><span>{h.status}</span></div>)}<Pager offset={offset} move={move} count={history.length}/></article>
  </section>
 }

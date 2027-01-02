@@ -1,3 +1,4 @@
+import {demo} from './provider'
 import {useEffect,useRef,useState,type FormEvent} from 'react'
 import {FlaskConical,Plus,RefreshCw} from 'lucide-react'
 import {request,message,type Environment,type Item,type Limits,type Operation,type Page,type Snapshot} from './labApi'
@@ -42,6 +43,7 @@ function Pager({offset,step,more,change}:{offset:number;step:number;more:boolean
 
 function Browser({env,busy,act,revision}:{revision:number;env:Environment;busy:boolean;act:(action:string)=>void}){
   const [tab,select]=useState<Section>('Resources')
+  const [kind,byKind]=useState('')
   const [filter,filterBy]=useState('')
   const [offset,go]=useState(0)
   const [page,setPage]=useState<Page<Item|Snapshot|Operation>>()
@@ -55,13 +57,13 @@ function Browser({env,busy,act,revision}:{revision:number;env:Environment;busy:b
   useEffect(()=>{
     let active=true
     const path=tab==='History'?'operations':tab.toLowerCase()
-    const query='?limit='+step+'&offset='+offset+(tab==='Resources'&&filter?'&classification='+filter:'')
+    const query='?'+(demo&&tab==='Resources'?'kind='+kind+'&':'')+'limit='+step+'&offset='+offset+(tab==='Resources'&&filter?'&classification='+filter:'')
     setPage(undefined);fail('');verifyResult('')
     request<Page<Item|Snapshot|Operation>>(root+path+query)
       .then(value=>{if(active)setPage(value)})
       .catch(e=>{if(active)fail(message(e))})
     return ()=>{active=false}
-  },[root,env.version,tab,offset,filter,step,refresh,revision])
+  },[root,env.version,tab,offset,kind,filter,step,refresh,revision])
 
   async function verify(s:Snapshot){
     check(true);verifyResult('Checking integrity…');fail('')
@@ -75,6 +77,7 @@ function Browser({env,busy,act,revision}:{revision:number;env:Environment;busy:b
   const full=env.snapshot_count>=env.limits.snapshots
   return <article className="browser">
     <div className="labrow tabs">{sections.map(t=><button key={t} aria-pressed={t===tab} disabled={busy||checking} onClick={()=>{select(t);go(0)}}>{t}</button>)}</div>
+    {demo&&tab==='Resources'&&<label>Resource type<select value={kind} onChange={e=>{byKind(e.target.value);go(0)}}><option value="">All types</option>{'department employee project document customer finance ticket email permission confidential'.split(' ').map(k=><option key={k}>{k}</option>)}</select></label>}
     {tab==='Resources'&&<label>Classification<select value={filter} onChange={e=>{filterBy(e.target.value);go(0)}}>
       <option value="">All classifications</option>{['PUBLIC','INTERNAL','CONFIDENTIAL','RESTRICTED'].map(c=><option key={c}>{c}</option>)}</select></label>}
     {tab==='Snapshots'&&<button className="primary" disabled={!allowed||busy||checking||!page||full} onClick={()=>{go(0);act('snapshots')}}>Create snapshot</button>}
@@ -144,7 +147,7 @@ export default function Lab(){
     <div className="labrow between"><h1>Simulation Lab</h1><div className="labrow">
       <button aria-label="Refresh environments" disabled={busy} onClick={()=>{fail('');update(n=>n+1);reload(n=>n+1)}}><RefreshCw/></button>
       <button className="primary" disabled={busy||!limits} onClick={()=>show(!form)}>{!form&&<Plus/>}{form?'Cancel':'New environment'}</button></div></div>
-    <div className="labrow notice"><FlaskConical size={18}/>Synthetic data only · No agent execution</div>
+    <div className="labrow notice"><FlaskConical size={18}/>{demo?'Browser-local simulation · Seed rotates 30 sample resources · Six environments per tab':'Synthetic data only · No agent execution'}</div>
     {error&&<p role="alert">{error}</p>}
     {busy&&<p role="status">Updating lab…</p>}
     {form&&limits&&<CreateForm limits={limits} busy={busy} submit={body=>change('',body)}/>}

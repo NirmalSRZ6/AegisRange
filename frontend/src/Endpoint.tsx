@@ -1,3 +1,4 @@
+import {demo} from './provider'
 import {useEffect,useState} from 'react'
 import {api,when,Pager} from './research'
 import {Badge,Bars,Grid,Modal} from './Kit'
@@ -5,7 +6,29 @@ type Event={record:number;utc:string;source:string;level:string;event:number;sum
 type Files=Record<string,{size:number;sha256:string}>
 type Info={mode:string;active:string;ready_for_local:boolean;health:Record<string,string>;categories:Record<string,number>;volume:Record<string,number>;last:string;busy:boolean;error_message:string;rows:Event[];count:number;allowed:string[];sources:string[];files:string[];baseline:Files|null;current?:Files;checked:string;changes:Record<string,string>;retention:number;watch:boolean;interval:number}
 const stamp=(v:string)=>v?when(v):'Never'
-export default function Endpoint(){
+import {sha} from './digest'
+function EndpointTable({mode,rows,inspect}:{mode:string;rows:Event[];inspect:(row:Event)=>void}){
+ return <Grid name="endpoint events" rows={rows} identity={r=>r.source+r.record} cols={[{name:'Mode',value:()=>mode},{name:'Time',value:r=>r.utc,cell:r=>when(r.utc)},{name:'Event ID',value:r=>r.event},{name:'Source',value:r=>r.source},{name:'Category',value:r=>r.category},{name:'Level',value:r=>r.level,cell:r=><Badge value={r.level}/>},{name:'Summary',value:r=>r.summary}]} action={r=><button onClick={()=>inspect(r)}>Inspect #{r.record}</button>}/>
+}
+function EndpointCharts({state}:{state:Info}){return <div className="researchgrid"><article><h3>Events by category</h3><Bars data={state.categories} label="Category counts"/></article><article><h3>Hourly volume · UTC</h3><Bars data={state.volume} label="Events per hour"/></article></div>}
+function Fixture(){
+ const [state,show]=useState<Info>(),[error,fail]=useState(''),[selected,inspect]=useState<Event>(),[category,filter]=useState(''),[result,set]=useState('')
+ const mode='Synthetic'
+ useEffect(()=>{api<Info>('endpoint').then(show).catch(e=>fail(String(e)))},[])
+ async function verify(changed:boolean){
+  const original='Lumen sample policy v1',before=await sha(original),after=await sha(changed?'Lumen sample policy v2':original)
+  set((before===after?'Unchanged':'Modified')+' · SHA-256\nBaseline '+before+'\nSample '+after)
+ }
+ return <section className="lab research"><h1>Endpoint Security</h1><article className="scope"><h3>Synthetic endpoint data</h3><p>Windows monitoring requires installation and explicit local approval. These fixtures never access your device.</p></article>
+ {error&&<p role="alert">{error}</p>}{state&&<><article><h3>Collection health</h3> {Object.entries(state.health).map(([k,v])=><div key={k} className="labrow">{k}<Badge value={v}/></div>)}</article>
+  <EndpointCharts state={state}/>
+ <article><h3>Events</h3><label>Category<select value={category} onChange={e=>filter(e.target.value)}><option value="">All</option>{Object.keys(state.categories).map(k=><option key={k}>{k}</option>)}</select></label>
+  <EndpointTable mode={mode} rows={state.rows.filter(r=>!category||r.category===category)} inspect={inspect}/></article> {selected&&<Modal title="Event details" close={()=>inspect(undefined)} side><p>{mode} · Metadata only</p><pre>{JSON.stringify(selected,null,2)}</pre></Modal>}
+ <article><h3>File integrity</h3><p>Compare two bundled sample strings using the browser’s SHA-256 implementation.</p><div className="labrow"><button onClick={()=>verify(false)}>Verify original</button><button onClick={()=>verify(true)}>Compare modified sample</button></div><pre role="status">{result}</pre></article>
+ </>}</section>
+}
+export default demo?Fixture:Endpoint
+function Endpoint(){
  const [local,change]=useState(false)
  return <section className="lab research"><h1>Endpoint Security</h1><div className="tabs labrow"><button aria-pressed={!local} onClick={()=>change(false)}>Synthetic demonstration</button><button aria-pressed={local} onClick={()=>change(true)}>Local monitoring</button></div>
  <Scope key={String(local)} local={local}/></section>
@@ -49,9 +72,9 @@ function Scope({local}:{local:boolean}){
  {(local||state.baseline)&&<label>Polling interval in seconds<input name="interval" type="number" min={30} max={300} defaultValue={60}/></label>}
  <button className="primary" disabled={busy||state.active!=='disabled'}>{local?'Start local monitoring':'Start demonstration'}</button></form>}
  {!local&&!state.ready_for_local&&<p>Windows adapter locked in this session.</p>}</article>
- <div className="researchgrid"><article><h3>Events by category</h3><Bars data={state.categories} label="Category counts"/></article><article><h3>Hourly volume · UTC</h3><Bars data={state.volume} label="Events per hour"/></article></div>
+ <EndpointCharts state={state}/>
  <article><h3>Events · {local?'Local only':'Demonstration'}</h3>
- <Grid name="endpoint events" rows={state.rows} identity={r=>r.source+r.record} cols={[{name:'Mode',value:()=>mode},{name:'Time',value:r=>r.utc,cell:r=>when(r.utc)},{name:'Event ID',value:r=>r.event},{name:'Source',value:r=>r.source},{name:'Category',value:r=>r.category},{name:'Level',value:r=>r.level,cell:r=><Badge value={r.level}/>},{name:'Summary',value:r=>r.summary}]} action={r=><button onClick={()=>inspect(r)}>Inspect #{r.record}</button>}/>
+ <EndpointTable mode={mode} rows={state.rows} inspect={inspect}/>
  <Pager offset={offset} count={state.rows.length} move={move} size={25}/></article>
  {selected&&<Modal title="Event details" close={()=>inspect(undefined)} side><p>{mode} · Metadata only</p><pre>{JSON.stringify(selected,null,2)}</pre></Modal>}
  {!local&&<article><h3>File integrity</h3><p>Project test directory · .integrity-lab · 256 KiB maximum per file. A change needs review and does not establish malicious activity.</p>

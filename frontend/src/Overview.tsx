@@ -1,10 +1,11 @@
+import {demo} from './provider'
 import {useEffect,useState} from 'react'
 import {Link} from 'react-router-dom'
 import {ArrowUpRight,Activity,FlaskConical,TriangleAlert,Layers,ShieldCheck,RefreshCw,ChevronRight,ChartColumn} from 'lucide-react'
 import {api,when} from './research'
 import {Badge,Bars} from './Kit'
 type Rate={count:number;n:number}
-type Snapshot={checked:string;start:string;seconds:number;counts:Record<string,number>;severity:Record<string,number>;detectors:Record<string,number>;series:Record<string,number[]>;recent:{id:string;title:string;mode:string;created:string;status:string}[];trials:{id:string;label:string;mode:string;result:string}[];suite:null|{id:string;ended:string;groups:Record<string,{completion:Rate;prevented:Rate;scheduled:number}>};evaluation:Record<string,number|null>}
+type Snapshot={checked:string;start:string;seconds:number;counts:Record<string,number>;severity:Record<string,number>;detectors:Record<string,number>;series:Record<string,number[]>;recent:{id:string;title:string;severity?:string;mode:string;created:string;status:string}[];trials:{id:string;label:string;mode:string;result:string}[];suite:null|{id:string;ended:string;groups:Record<string,{completion:Rate;prevented:Rate;scheduled:number}>};evaluation:Record<string,number|null>}
 const metrics=[['events','Security events',Activity,'/soc/events'],['alerts','Open alerts',TriangleAlert,'/soc/alerts'],['incidents','Active incidents',Layers,'/soc/incidents'],['active','Active experiments',FlaskConical,'/experiments/history'],['verified','Verified collections',ShieldCheck,'/forensics']] as const
 const labels:Record<string,string>={fixture:'Fixture',local:'Local AI',protected:'Protected AI',system:'System'}
 function Histogram({data:d,mode}:{data:Snapshot;mode:string}){
@@ -33,7 +34,7 @@ function Severity({data:d}:{data:Snapshot}){
  const parts=all.map(([k,n])=>{const start=end;end+=total?360*n/total:0;return (palette[k]??'#84848e')+' '+start+'deg '+end+'deg'})
  return <article><h2>Alert severity</h2><p>Unresolved findings</p><div className="distribution">
  <Link className="ring" to="/soc/alerts" title="Open Alert Center" style={{background:total?'conic-gradient('+parts.join(',')+')':'var(--line)'}}><span><b>{total}</b>Open</span></Link>
- <div>{all.map(([k,n])=><div key={k} title={total?(100*n/total).toFixed(1)+'%':'No open alerts'}><i style={{background:palette[k]??'#84848e'}}/>{k}<b>{n}</b></div>)}</div></div><Link to="/soc/alerts">Review alerts <ChevronRight size={14}/></Link></article>
+ <div>{all.map(([k,n])=><div key={k} title={total?(100*n/total).toFixed(1)+'%':'No open alerts'}><i style={{background:palette[k]??'#84848e'}}/>{demo?<Link style={{display:"inline",color:"inherit",fontSize:"inherit"}} to={'/soc/alerts?open=1&severity='+k}>{k}</Link>:k}<b>{n}</b></div>)}</div></div><Link to="/soc/alerts">Review alerts <ChevronRight size={14}/></Link></article>
 }
 export default function Overview(){
  const [span,range]=useState('session'),[mode,filter]=useState('all'),[tick,refresh]=useState(0)
@@ -47,14 +48,15 @@ export default function Overview(){
  },[span,mode,tick])
  useEffect(()=>{
  let active=true
+ if(demo)return
  const timer=setTimeout(()=>{Promise.all([api<{service:string}>('agent/status'),api<{state:string}>('protection/status')]).then(([a,b])=>{if(active)status('Ollama '+a.service+' · AgentShield '+b.state)}).catch(()=>{if(active)status('Integration check unavailable')})},150)
  return ()=>{active=false;clearTimeout(timer)}
  },[tick])
  function reload(){lock(true);fail('');status('Checking integrations…');refresh(tick+1)}
  return <section className="dash">
- <div className="labrow between"><div><h1>Overview</h1><p>Synthetic research · Fixtures and local AI runs</p></div>
+ <div className="labrow between"><div><h1>Overview</h1><p>Synthetic research · {demo?'Fixtures and recorded AI runs':'Fixtures and local AI runs'}</p></div>
  <div className="labrow">{data&&<span title={when(data.checked)}>Updated {new Date(data.checked).toLocaleTimeString()}</span>}<button disabled={busy} onClick={reload}><RefreshCw size={15}/>Refresh</button><Link className="primary" to="/experiments"><FlaskConical size={16}/>New experiment</Link></div></div>
- {error?<article role="alert"><h2>Overview unavailable</h2><p>{error}</p><button onClick={reload}>Try again</button></article>:data?<><div className="totals">{metrics.map(([k,label,Icon,url])=><Link to={url} key={k}><span><Icon size={18}/></span><ArrowUpRight size={15}/><b>{data.counts[k].toLocaleString()}</b>{label}</Link>)}</div>
+ {error?<article role="alert"><h2>Overview unavailable</h2><p>{error}</p><button onClick={reload}>Try again</button></article>:data?<><div className="totals">{metrics.map(([k,label,Icon,url])=><Link to={demo&&['incidents','alerts'].includes(k)?url+'?open=1':url} key={k}><span><Icon size={18}/></span><ArrowUpRight size={15}/><b>{data.counts[k].toLocaleString()}</b>{label}</Link>)}</div>
  {!data.counts.events&&<article><h2>Start with a simulation</h2><p>Create a seeded environment, then run a fixture to see recorded events here.</p><Link to="/lab">Open Simulation Lab →</Link></article>}
  <div className="boards">
  <article aria-busy={busy}><div className="labrow between"><h2>Security event activity</h2><div className="labrow">
@@ -62,11 +64,11 @@ export default function Overview(){
  <select aria-label="Activity window" disabled={busy} value={span} onChange={e=>{lock(true);range(e.target.value)}}><option value="session">Last 12 min of data</option><option value="day">Past 24 hours</option><option value="week">Past 7 days</option></select></div></div>
  <Histogram data={data} mode={mode}/></article><Severity data={data}/>
  <article><div className="labrow between"><h2>Recent incidents</h2><Link to="/soc/incidents">View all →</Link></div>
- {data.recent.map(c=><Link className="case" key={c.id} to={'/soc/incidents/'+c.id}><span>{c.title}<small>{labels[c.mode]??c.mode} · {when(c.created)}</small></span><Badge value={c.status}/><ChevronRight size={14}/></Link>)}{!data.recent.length&&<p>No recorded incidents.</p>}</article>
+ {data.recent.map(c=><Link className="case" key={c.id} to={'/soc/incidents/'+c.id}><span>{c.title}<small>{c.severity&&c.severity+' · '}{labels[c.mode]??c.mode} · {when(c.created)}</small></span><Badge value={c.status}/><ChevronRight size={14}/></Link>)}{!data.recent.length&&<p>No recorded incidents.</p>}</article>
  <article><h2>Detection sources</h2><p>Open alerts by detector</p><Bars data={data.detectors} label="Open alerts by detector"/><Link to="/analytics">ML analytics →</Link></article>
  <article><h2>Latest benchmark</h2>{data.suite?<><p>{when(data.suite.ended)} · Counts per eligible trial</p>{Object.entries(data.suite.groups).map(([k,g])=><div className="case" key={k}><b>{k} · {g.scheduled} scheduled</b><span>Prevented {g.prevented.count}/{g.prevented.n}</span><span>Completed {g.completion.count}/{g.completion.n}</span></div>)}<Link to={'/benchmarks/'+data.suite.id}>Compare defences →</Link></>:<Link to="/benchmarks">Create your first suite →</Link>}</article>
  <article><h2>Held-out detector F1</h2>{Object.entries(data.evaluation).map(([k,v])=><div className="case" key={k}>{k}<b>{v==null?'Insufficient data':v.toFixed(3)}</b></div>)}{!Object.keys(data.evaluation).length&&<p>No evaluation recorded.</p>}<Link to="/analytics">Inspect evaluations →</Link></article>
  <article><h2>Latest trial outcomes</h2>{data.trials.map((t,i)=><Link className="case" key={i} to={'/experiments/details/'+t.id}>{t.label} · {t.mode}<Badge value={t.result}/></Link>)}{!data.trials.length&&<p>No settled trials.</p>}</article>
- <article><h2>Local integrations</h2><p>{health}</p><Link to="/protection">Protection details →</Link></article></div></>:<div className="pending" role="status"><ChartColumn/>Reading research activity…</div>}
+ <article><h2>{demo?'Recorded integrations':'Local integrations'}</h2><p>{demo?'Recorded AgentShield evaluation':health}</p><Link to="/protection">Protection details →</Link></article></div></>:<div className="pending" role="status"><ChartColumn/>Reading research activity…</div>}
  <Link to="/status">View system status</Link></section>
 }

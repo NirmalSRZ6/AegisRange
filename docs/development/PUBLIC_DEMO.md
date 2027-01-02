@@ -1,28 +1,26 @@
 # Interactive synthetic demonstration
 
-[Open the interactive demo](https://aegisrange.onrender.com/) · [Research results](https://aegisrange.onrender.com/#research) · [Verify the extract](https://aegisrange.onrender.com/#integrity) · [Source](https://github.com/NirmalSRZ6/AegisRange)
+[Open Overview](https://aegisrange.onrender.com/) · [Explore benchmarks](https://aegisrange.onrender.com/#/benchmarks) · [Verify evidence](https://aegisrange.onrender.com/#/forensics) · [Download samples](https://aegisrange.onrender.com/#/reports)
 
-Render serves the static files over HTTPS. Automatic deployments are off. Build minutes and outbound traffic count against [included usage](https://render.com/docs/static-sites). Review usage before rebuilding and keep the site within the free allowance.
+Open **Demo ready** for scope and reset. Use Ctrl+K to find a page. Try SCN-002 in Scenario Library, open a recorded configuration, then follow its timeline. For a policy comparison choose the paired P0 / P1 pilot in Benchmark Center. In AI Investigator select a collection with recorded questions, choose a response and follow a citation. Verify the item and test a deliberately altered copy.
 
-From a [prepared Windows checkout](CLEAN_INSTALLATION.md) run `.\scripts\start-demo.ps1`. Open [the viewer](http://127.0.0.1:8173/). Stop with `.\scripts\stop-dev.ps1` in a second terminal in the same checkout. This stop signal is shared by launchers at the same root. The viewer binds numeric loopback only. See [publication status](PHASE14.md) for hosted verification.
+## What stays in your tab
 
-| Capability | Local research | Viewer | Recorded result |
-|---|---|---|---|
-| Data | Private local SQLite and generated fixtures | Fixed public JSON projection | Frozen observations, no runtime dependency |
-| Cases | 25 configurations, eligible live modes | Five searchable extracts, 10 operations, 3 blocked and 7 alerts | SCN-009, 001, 019, 022 and 010 from Phase 13 captures |
-| Investigation | Collection verification and optional local inference | Step, play, pause, inspect references and reset | Two recorded suggestions from Qwen, labelled experimental |
-| Research | Local training, evaluation, benchmarks | Read-only error counts | Three detectors on sessions-1-34833 |
-| Integrity | Per-item and collection checks | SHA-256 of the downloaded bytes | Detects a mismatch against the app digest, no signature |
-| Reports | Case-specific exports | One fixed JSON attachment | Same public extract as the viewer |
-| Integrations | Optional installed providers and separately gated endpoint features | Unavailable | No status probe |
+All study assets are static. There is no hosted research API, live inference, model training, Windows access or AgentShield connection. Searches, approvals, replay and investigation changes do not leave the tab. Reloading discards changes and preserves the current URL and validated appearance preferences. Reset Demo also clears appearance and returns home. Temporary limits include six environments, 30 resources per environment, five snapshots per environment, 50 recent lifecycle entries per environment and 20 notes per case or collection. Use fictional text only. The host processes ordinary static file requests.
 
-Choose Vault access, step to the alert and follow operation 80. Switch to Busy reader for the detector example. Research results shows the cost of the false-positive trade-off. Integrity shows the digest. Reset discards page, search, case, cursor and playback state. Reload is also a fresh session. The timeline selects recorded frames at a fixed playback interval. It does not execute a simulation.
+## Build and verify
 
-## Static distribution
+Use Node 24 with the committed lockfile. From the repository root run
 
-From the repository root with Node 24, run `npm ci --prefix frontend --no-fund --no-audit` then `npm --prefix frontend run build:static`. Serve **only** frontend/dist-public. Its allowlist is index.html, mark.svg, showcase.js, showcase.css, sample.json, report.json and notices.txt. The two JSON files are byte-identical. The packager checks the pinned recording digest and rejects unknown output files. No application environment file is needed.
+```powershell
+npm.cmd ci --prefix frontend --no-fund --no-audit
+npm.cmd --prefix frontend run build:static
+py -3.12 -m http.server 8174 --bind 127.0.0.1 --directory frontend/dist-public
+```
 
-Test locally with `py -3.12 -m http.server 8174 --bind 127.0.0.1 --directory frontend/dist-public`. In another terminal run `node frontend/browser-demo.mjs http://127.0.0.1:8174/`. Stop the file server with Ctrl+C. The static site uses #cases, #research and #integrity fragments. No server rewrites are needed. The HTML restricts connections to the same origin and suppresses referrers. Only an explicit source link opens GitHub. The app adds no analytics or durable visitor state. Hosting infrastructure may retain request logs.
+In another terminal run `node frontend/browser-dashboard.mjs`. For hosted verification supply `https://aegisrange.onrender.com/` as the argument. Serve only frontend/dist-public. The entry document restricts scripts and connections to the same origin. Dynamic chart geometry requires style attributes. No runtime switch enables local functionality. The package check validates the SHA-256 inventory, key relationships, report signatures, asset types and absence of local service addresses. The previous viewer on port 8173 is a separate historical fixture for regression testing.
+
+Render serves the existing static site from main with manual deploys. Verify both GitHub workflows before deploying. Build minutes and bandwidth count against [included usage](https://render.com/docs/static-sites). Avoid paid upgrades. See [architecture, routes, data provenance and limitations](PHASE14_1.md).
 
 ## Local FastAPI viewer boundary and verification
 

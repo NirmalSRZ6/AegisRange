@@ -2,3 +2,5 @@
 demo/recordings.json text eol=lf
 *.png binary
 *.svg text eol=lf
+demo/dashboard/*.json text eol=lf
+demo/inventory.json text eol=lf
